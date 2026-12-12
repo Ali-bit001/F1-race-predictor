@@ -1,0 +1,15 @@
+# E7 — constructor-strength challenger settings (fixed before the run).
+
+max_scored_race_id: 203
+n_boot: 10000
+seed: 0
+
+# fixed, small sweep; no wider tuning
+lam_p: [2, 5, 20, 50]
+
+sources:
+  frozen: configs/frozen.yaml
+  refs:
+    latent_111: methodologies/M03_latent_strength/results/20261115-1847_latent_111_dev/predictions.parquet
+    grid: methodologies/M17_decoding/results/20261116-2028_m17_grid_free_dev/predictions.parquet
+    final: methodologies/P3_final/results/20261118-0705_p3_final_model_dev/predictions.parquet

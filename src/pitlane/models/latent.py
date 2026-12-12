@@ -34,7 +34,7 @@ class LatentModel:
                  halflife: float = 20.0, lam: float = 2.0, rho: float = 0.8, fit_mult: float = 5.0,
                  maxiter: int = 150, base_x: bool = True, x_cols: tuple[str, ...] | list[str] = (),
                  lam_x: float = 1.0, lam_a: float | None = None, finishers_only: bool = False,
-                 topk: int | None = None, reverse: bool = False):
+                 topk: int | None = None, reverse: bool = False, lam_p: float = 0.0):
         self.dynamic, self.decomp, self.ranking = dynamic, decomp, ranking
         # PLAN3 M11 likelihood variants (Plackett-Luce only; all off = plan-1 likelihood, bit for bit).
         # finishers_only: non-classified entries are dropped from their race's ranking; topk: only the first k
@@ -47,6 +47,9 @@ class LatentModel:
         if self.topk is not None and self.topk < 1:
             raise ValueError("topk must be >= 1")
         self.halflife, self.lam, self.rho, self.fit_mult, self.maxiter = halflife, lam, rho, fit_mult, maxiter
+        # E7: hierarchical prior on the seasonal car effects — shrink each b[lineage, season] toward its
+        # lineage's cross-season mean instead of zero. lam_p = 0 (default) is the old model, bit for bit.
+        self.lam_p = float(lam_p)
         # PLAN3 A5: separate ridge strength for the driver effects. None (default) = same as `lam`: old behaviour.
         self.lam_a = lam if lam_a is None else lam_a
         u = universe
@@ -62,6 +65,15 @@ class LatentModel:
             self.car_prev = np.full(len(self.car), -1)
         self.nD, self.nB = len(self.drivers), len(self.car)
         self.nG = len(self.lineages) * len(self.types)
+        # E7: which lineage and season each b index belongs to, and the indices grouped by lineage.
+        if dynamic:
+            self.car_season = np.array([s for (_l, s) in pairs])
+            self.car_lin = np.array([self.lineages[l] for (l, _s) in pairs])
+            self.car_groups = [np.flatnonzero(self.car_lin == i) for i in range(len(self.lineages))]
+        else:
+            self.car_season = np.full(self.nB, 0)
+            self.car_lin = np.arange(self.nB)
+            self.car_groups = [np.array([i]) for i in range(self.nB)]
         # Weekend signals (PLAN2.md section 3): the four plan-1 signals (base_x) plus extra pre-scaled
         # columns of `universe` named in x_cols. base_x=False and no x_cols is the H0 (pre-weekend) model.
         self.base_x, self.x_cols = base_x, list(x_cols)
@@ -148,6 +160,18 @@ class LatentModel:
             pgb = 2 * self.lam * d
             # derivative through the carry-over term of the following season
             np.add.at(pgb, prev[has], -2 * self.lam * self.rho * d[has])
+            if self.lam_p:
+                # E7: hierarchical prior toward the lineage's cross-season mean, over the seasons present in
+                # the training slice only (no future season can enter the mean). Residuals sum to zero, so
+                # the mean's own derivative contributes nothing: d/db_i = 2*lam_p*(b_i - mean).
+                act = np.isin(self.car_season, np.unique(self.row_season[:n_train]))
+                for idx in self.car_groups:
+                    sel = idx[act[idx]]
+                    if len(sel) < 2:
+                        continue
+                    r = b[sel] - b[sel].mean()
+                    pen += self.lam_p * float(r @ r)
+                    pgb[sel] += 2.0 * self.lam_p * r
             gb = gb + pgb
             gg = gg + 2 * self.lam * self.fit_mult * g
         pen += float((self.pen_x * beta * beta).sum())
