@@ -1,0 +1,38 @@
+split: dev
+max_scored_race_id: 203
+n_boot: 10000
+seed: 0
+tie_break: driverId
+labels:
+  L1: classified
+  L2: retirement
+hazard:
+  c_grid:
+  - 0.02
+  - 0.1
+  - 0.5
+  - 2.0
+  features:
+  - drv_dnf_ew8
+  - drv_dnf_ew16
+  - con_dnf_ew8
+  - con_dnf_ew16
+  - drv_circ
+  - con_circ
+  - drv_cnt
+  - drv_season
+  - grid_norm
+  - q1_missing
+  - pit_start
+decoders:
+  c0_lambda:
+  - 0.5
+  - 1.0
+  - 2.0
+  - 4.0
+  c1: stored_m07
+  c2: refit_hazard
+sources:
+  champion: methodologies/P3_final/results/20261118-0705_p3_final_model_dev/predictions.parquet
+  m07_dev: methodologies/M07_dnf_hazard/results/20261115-2045_dnf_hazard_dev/predictions.parquet
+  features: data/processed/entries_feat.parquet

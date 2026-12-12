@@ -54,7 +54,6 @@ def extra(preds: pd.DataFrame) -> pd.DataFrame:
         old = np.abs(rk - pos)
         rows.append(dict(race_id=rid,
                          top3_exact=float(np.array_equal(np.where(rk <= 3)[0], np.where(pos <= 3)[0])),
-                         mae_fin=float(old[cls].mean()) if cls.any() else np.nan,
                          exact_fin=float((rk == pos)[cls].mean()) if cls.any() else np.nan,
                          mae_ret=float(old[~cls].mean()) if (~cls).any() else np.nan))
     return pd.DataFrame(rows)
@@ -137,15 +136,22 @@ def hazard_report(y: np.ndarray, p: np.ndarray) -> dict:
 
 
 def expected_place(u: pd.Series, p: pd.Series) -> pd.Series:
-    """E[place] = (1-p) E[place|fin] + p E[place|ret]; retiree slots sit behind the finishers."""
-    u = u.to_numpy(float)
-    p = p.to_numpy(float)
+    """E[place] = (1-p) E[place|fin] + p E[place|ret], both bounded to [1, n].
+
+    Finisher slots are the n_fin slots the race is expected to fill; a finisher's place is its rank
+    scaled into them, so a car predicted 3rd but likely to retire does not consume slot 3. Retirees are
+    ranked by p inside the remaining slots. With p = 0 the map is a monotone rescaling of the rank, so
+    the champion order is preserved exactly.
+    """
+    u = np.asarray(u, float)
+    p = np.asarray(p, float)
     n = len(u)
-    rk = pred_rank(u)                              # 1 = best; where the car finishes if it finishes
-    n_fin = max(1.0, float(np.round((1.0 - p).sum())))
-    ret_rank = pred_rank(-p)                       # 1 = most likely to retire
-    e_ret = n_fin + (ret_rank + 1.0) / 2.0
-    return pd.Series((1.0 - p) * rk + p * e_ret, index=pd.RangeIndex(n))
+    n_fin = float(np.round((1.0 - p).sum()))
+    n_fin = float(min(max(n_fin, 1.0), n))
+    fin_rank = pred_rank(u) * (n_fin / n)              # 1..n -> 1..n_fin, monotone
+    r = pred_rank(-p)                                  # 1 = most likely to retire
+    e_ret = n_fin + (r / n) * (n - n_fin)              # retiree slots, n_fin..n
+    return pd.Series((1.0 - p) * fin_rank + p * e_ret, index=pd.RangeIndex(n))
 
 
 def decode(preds: pd.DataFrame, p: pd.Series, lam: float | None = None) -> pd.DataFrame:
@@ -225,16 +231,21 @@ def main(argv=None) -> int:
 
     # ---------------- Phase C: decoders
     cands: dict[str, pd.DataFrame] = {}
+    decoded: dict[str, pd.DataFrame] = {}
     best_lam = {}
     for lam in cfg["decoders"]["c0_lambda"]:
-        t = table(decode(champ, probs["H_A_stored"], lam=lam))
-        cands[f"C0_lam{lam}"] = t
+        d = decode(champ, probs["H_A_stored"], lam=lam)
+        t = table(d)
+        cands[f"C0_lam{lam}"], decoded[f"C0_lam{lam}"] = t, d
         best_lam[lam] = float(t["exact"].mean())
     lam_best = max(best_lam, key=best_lam.get)
     log(f"\nPHASE C C0 lambda grid exact: " + ", ".join(f"{k}={v:.4f}" for k, v in best_lam.items()))
-    cands = {f"C0_lam{lam_best}": cands[f"C0_lam{lam_best}"]}
+    keep = f"C0_lam{lam_best}"
+    cands, decoded = {keep: cands[keep]}, {keep: decoded[keep]}
     for name in ("H_A_stored", "H_B_L1", "H_B_L2"):
-        cands[f"C1_{name}" if name == "H_A_stored" else f"C2_{name}"] = table(decode(champ, probs[name]))
+        lab = f"C1_{name}" if name == "H_A_stored" else f"C2_{name}"
+        d = decode(champ, probs[name])
+        cands[lab], decoded[lab] = table(d), d
 
     g = gains(base_tab, cands)
     log("\nGAINS VS CHAMPION (positive = better; exact/MAE/rho/winner)")
@@ -244,13 +255,15 @@ def main(argv=None) -> int:
     season = {k: t.groupby("season")[["exact", "mae", "spearman"]].mean().round(4).to_dict()
               for k, t in {"champion": base_tab, **cands}.items()}
     robust = {}
-    best = g[(g["metric"] == "exact")].sort_values("gain", ascending=False)
-    if len(best):
-        v = best.iloc[0]["variant"]
+    for metric, higher in (("exact", True), ("mae", False)):
+        cand_rows = g[g["metric"] == metric].sort_values("gain", ascending=False)   # best candidate
+        if not len(cand_rows):
+            continue
+        v = cand_rows.iloc[0]["variant"]
         m = base_tab.merge(cands[v], on="race_id", suffixes=("_b", "_c"))
-        d = m["exact_c"] - m["exact_b"]
-        robust = dict(variant=v, gain=float(d.mean()), n=int(len(d)),
-                      drop_two=float(d.drop(d.abs().nlargest(2).index).mean()))
+        d = (m[f"{metric}_c"] - m[f"{metric}_b"]) if higher else (m[f"{metric}_b"] - m[f"{metric}_c"])
+        robust[metric] = dict(variant=v, gain=float(d.mean()), n=int(len(d)),
+                              drop_two=float(d.drop(d.abs().nlargest(2).index).mean()))
 
     save_yaml(cfg, out / "config.yaml")
     (out / "metrics.json").write_text(json.dumps(dict(run_id=run_id, git=_git_hash(), **report,
@@ -260,7 +273,7 @@ def main(argv=None) -> int:
     g.to_csv(out / "paired_gains.csv", index=False)
     pd.concat([t.assign(variant=k) for k, t in {"champion": base_tab, **cands}.items()], ignore_index=True).to_csv(out / "per_race_metrics.csv", index=False)
     pd.concat([champ.assign(variant="champion"),
-               *[t.assign(variant=k) for k, t in cands.items()]], ignore_index=True).to_parquet(out / "predictions.parquet", index=False)
+               *[d.assign(variant=k) for k, d in decoded.items()]], ignore_index=True).to_parquet(out / "predictions.parquet", index=False)
     pd.DataFrame({"race_id": champ["race_id"], "driverId": champ["driverId"],
                   **{k: v for k, v in probs.items()}}).assign(
         L1=f.set_index(["race_id", "driverId"]).loc[key, "L1"].to_numpy(),

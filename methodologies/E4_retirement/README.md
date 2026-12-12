@@ -36,17 +36,20 @@ Ties are `driverId`-based, never row order.
 
 ## Results
 
-Run `results/20261212-0510_e4_retirement_dev`. Report: `results/plan4/E4_REPORT.md`.
-**Verdict: FAIL — champion retained.**
+Run `results/20261212-0518_e4_retirement_dev`. Report: `results/plan4/E4_REPORT.md`.
+**Verdict: FAIL — champion retained.** (The earlier `20261212-0510` run is kept but superseded: its
+decoder double-counted finisher slots.)
 
-| Variant | exact vs champion | MAE | ρ | winner | retired-entry MAE |
-|---|---|---|---|---|---|
-| C0 (λ 0.5–4) | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| C1 (stored p) | −0.53 pts | −0.017 | −0.0024 | 0.00 | −0.039 |
-| C2 L1 | −0.53 pts [−1.08, −0.00] | −0.005 | +0.0002 | 0.00 | +0.023 |
-| C2 L2 | −0.16 pts | +0.009 | +0.0015 | +0.015 | +0.014 |
+| Variant | exact vs champion | MAE | ρ | finisher MAE | retiree MAE | entries reordered |
+|---|---|---|---|---|---|---|
+| C0 (λ 0.5–4) | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.0% |
+| C1 (stored p) | −0.08 pts [−0.53, +0.38] | −0.003 | −0.0005 | −0.006 | **−0.034 [−0.071, −0.006]** | 3.3% |
+| C2 L1 | 0.00 pts | −0.002 | 0.00 | +0.0001 | +0.009 [0.000, +0.025] | 0.5% |
+| C2 L2 | −0.30 pts [−0.68, 0.00] | −0.005 | +0.0003 | +0.002 | +0.003 | 2.8% |
 
-Hazard: refitted AUC 0.517 (L1) / 0.522 (L2), **below** the stored M07 0.551 / 0.558.
+Hazard: refit AUC 0.517 (L1) / 0.522 (L2) against the stored M07 0.551 / 0.558 — but the refit has only
+4 of M07's 14 features and cold-starts on dev, so this shows the restricted set adds nothing, not that
+the best hazard fails.
 
 ## What we learned
 

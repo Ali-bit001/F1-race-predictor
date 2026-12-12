@@ -1,11 +1,14 @@
 # E4 — retirement-aware prediction: experiment report
 
-**Verdict: FAIL.** The champion (`final`) is retained. Neither half of the hypothesis held: the
-refitted hazard is *worse* than the existing one, and every retirement-aware decoder is neutral to worse
-on finishing-order metrics.
+**Verdict: FAIL.** The champion (`final`) is retained. No retirement-aware decoder improves the
+finishing order, and the hazard refit — deliberately restricted — adds nothing.
 
-Branch `plan4/e4e5` · run `methodologies/E4_retirement/results/20261212-0510_e4_retirement_dev` ·
+Branch `plan4/e4e5` · run `methodologies/E4_retirement/results/20261212-0518_e4_retirement_dev` ·
 dev 2021–23, 66 races, 1,311 entries · holdout and 2024–26 untouched (`race_id ≤ 203`, asserted).
+
+> **Supersedes** the first E4 run `20261212-0510_e4_retirement_dev`, which is kept in the tree. The
+> decoder in that run double-counted finisher slots, so its larger movements (−0.53 pts) were partly an
+> artifact of incoherent slot arithmetic. The corrected decoder is below; the sign is unchanged.
 
 ## 1. Data audit (Phase A)
 
@@ -15,95 +18,111 @@ dev 2021–23, 66 races, 1,311 entries · holdout and 2024–26 untouched (`race
 | L2 | official retirement: not classified, **or** classified with a non-finish status | 190 | 14.49% |
 | — | classified but retired | **33** | **2.52%** |
 
-The 33 are statuses such as `Retired` (16), `Gearbox`, `Collision`, `Engine`, `Fuel pressure`,
-`Disqualified`. The 90%-distance rule means the current target undercounts retirements by about
-2.5 points of share. The protocol's gate was 2%, so both labels were run side by side; they changed
-nothing material (§3), and L1 is kept as the champion convention rather than silently relabelled.
+The 33: `Retired` 16, `Collision` 2, `Collision damage` 2, `Engine` 2, `Fuel pressure` 2, `Gearbox` 2,
+`Disqualified` 2, `Accident`, `Front wing`, `Hydraulics`, `Power Unit`, `Vibrations` 1 each. Finish
+statuses are exactly `Finished`, `Lapped`, `+1/+2/+3/+6 Laps`; none is unclassified and no unclassified
+entry carries a finish status. `Disqualified` counted as retirement in L2 is a judgement call affecting
+2 rows. Above the protocol's 2% gate, so both labels ran side by side; nothing material changed (§3).
 
-Coverage notes: pits complete 2014–2026; race laps present for 2023–2026 only at the time of the run
-(historical laps still downloading); stints 2023+. `entries` carries no `laps` column, so a
-laps-completed reliability feature could not be built — recorded as a limitation, not imputed.
+Coverage: pits complete 2014–2026; race laps 2023–2026 only at run time (historical laps still
+downloading); stints 2023+. `entries` has no `laps` column, so a laps-completed reliability feature could
+not be built — recorded, not imputed.
 
-## 2. Hazard (Phase B)
+## 2. Hazard (Phase B) — restricted on purpose, and it shows
 
-Walk-forward logistic, refit before each dev race, C tuned on dev by log-loss (C = 0.02 selected).
+Walk-forward logistic, refit before each dev race, C ∈ {0.02, 0.1, 0.5, 2.0} selected by dev log-loss
+(C = 0.02, the grid edge).
 
 | Model | AUC (L1) | AUC (L2) |
 |---|---|---|
 | Stored M07 (existing) | 0.551 | 0.558 |
-| Refit with pre-race features | **0.517** | **0.522** |
+| Refit, restricted feature set | **0.517** | **0.522** |
 
-The refit is **worse** than the existing model. It deliberately omits the weekend/practice columns M07
-uses (`wet_q`, `rain_fc`, `newregs`, `rookie`, `new_team`, `fp_*`) because those were not the new
-information being tested; the honest reading is that this feature set adds nothing to the existing
-hazard, not that no feature set could. Either way, the classification half did not improve, so the
-ordering half had no better signal to work with.
+This is **not** a test of the best available hazard. The refit has 4 of M07's 14 features — `wet_q`,
+`rain_fc`, `newregs`, `rookie`, `new_team`, `fp_laps`, `fp_missing`, `drv_inc_ew16`, `con_mech_ew16`,
+`circ_dnf` are absent from the rebuilt feature table — and it cold-starts on the 66 dev races while M07
+walked forward with pre-2021 history. The correct reading: *this restricted hazard adds nothing*, and the
+ordering rungs therefore had no better signal to use. Saying "the classification half failed" would
+overstate what was tested.
 
 Calibration remains ragged (stored model: top decile predicts 0.212 against 0.145 observed).
 
 ## 3. Decoders (Phase C)
 
-Paired per-race gains vs the champion, 10,000 resamples, seed 0 (positive = better):
+Decoder: `E[place] = (1−p)·rank(u)·(n_fin/n) + p·(n_fin + rank_by_p·(n−n_fin)/n)`, ordered ascending,
+`driverId` ties. It now bounds every expectation to `[1, n]`, compresses finishers into the slots the
+race is expected to fill, and is exactly order-preserving when `p ≡ 0`.
 
-| Variant | exact | MAE | ρ | winner | retired-entry MAE |
-|---|---|---|---|---|---|
-| C0, λ ∈ {0.5, 1, 2, 4} | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| C1 (expected place, stored p) | −0.53 pts [−1.52, +0.52] | −0.017 | −0.0024 | 0.00 | −0.039 |
-| C2 L1 (expected place, refit, L1) | **−0.53 pts [−1.08, −0.00]** | −0.005 | +0.0002 | 0.00 | +0.023 |
-| C2 L2 (expected place, refit, L2) | −0.16 pts [−0.92, +0.61] | +0.009 | +0.0015 | +0.015 | +0.014 |
+Paired per-race gains vs champion, 10,000 resamples, seed 0 (positive = better):
 
-**C0 tested nothing.** All four λ produced identical metrics because the within-race spread of the
-retirement probability averages 0.106 and λ ≤ 4, so the adjustment is under half a rank place and can
-never cross a boundary. Reordering would begin around λ ≈ 10–20. That is a grid-design failure in the
-pre-registered protocol, and it is reported as "untested", not as a null.
+| Variant | exact | MAE | ρ | winner | finisher MAE | retiree MAE | entries reordered |
+|---|---|---|---|---|---|---|---|
+| C0, λ ∈ {0.5,1,2,4} | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | **0.0%** |
+| C1 (stored p) | −0.08 pts [−0.53, +0.38] | −0.003 | −0.0005 | 0.00 | −0.006 | **−0.034 [−0.071, −0.006]** | 3.3% |
+| C2 L1 (refit) | 0.00 pts | −0.0015 [−0.0045, 0.0000] | 0.00 | 0.00 | +0.0001 | +0.009 [0.000, +0.025] | 0.5% |
+| C2 L2 (refit) | −0.30 pts [−0.68, 0.00] | −0.005 | +0.0003 | 0.00 | +0.002 | +0.003 | 2.8% |
 
-The deterministic decoders (C1/C2) do reorder, and every one is neutral to worse. C2 L1 is a small but
-statistically negative result (interval excludes 0 on the loss side). C2 L2 is the least bad — MAE
-+0.009, winner +0.015, exact −0.16 — but every interval includes 0, and it is the label definition that
-the champion does not use.
+**C0 tested nothing.** All four λ reproduce the champion exactly: the within-race spread of p averages
+0.106, the largest adjacent-rank Δp is 0.149, so the first reorder in any race needs λ > 6.7 (median race
+≈ 27). The pre-registered grid sat entirely below that threshold. Reported as untested, not as a null.
+
+**The coherent decoder barely acts, and where it acts it is neutral to worse.** At most 3.3% of entries
+move. The one interval excluding 0 is adverse: C1 makes *retirement* error worse by 0.034 places
+[−0.071, −0.006], i.e. the decoder degrades precisely the entries it was built for. C2 L2's exact loss
+(−0.30 pts [−0.68, 0.00]) sits on the boundary.
 
 ## 4. Ablations
 
 | Rung | Classification | Ordering |
 |---|---|---|
-| hazard features, no decoder | worse than stored (AUC 0.517 vs 0.551) | unchanged by construction |
-| decoder with stored p, no refit | unchanged | C1 negative |
-| decoder with refit hazard | worse | C2 negative |
-| finisher-only safeguard | no performance correction was fitted on residuals anywhere, so there was nothing to contaminate; the separation is structural, not tuned | — |
+| hazard features, no decoder | restricted set worse than M07 | unchanged by construction |
+| decoder with stored p | unchanged | C1: neutral on order, adverse on retiree error |
+| decoder with refit hazard | worse | C2: reorders 0.5–2.8% of entries, no gain |
+| finisher-only safeguard | no performance correction was fitted on residuals anywhere; the hazard is fitted on all entries because retirement is its target | separation structural, and finisher MAE is reported above rather than dropped |
 
-## 5. Leakage and reproducibility
+## 5. Leakage, artifacts, reproducibility
 
-- Dev filter applied before any computation; the rebuilt feature table's 2026 rows are dropped first.
-- Hazard for race *r* uses races < *r* only; first race falls back to an expanding prior.
-- All rankings are `driverId`-tied; no metric reads score magnitude.
-- One command reproduces the run; artifacts stored under the run folder.
-- `entries` has 1,312 dev rows against the champion's 1,311 (one entry with no derived finishing
-  order); the join is on `(race_id, driverId)` and asserts equality, so nothing is silently dropped.
+- Dev filter applied before computation, including against the 2026 rows now present in `entries_feat`.
+- Hazard for race *r* uses races < *r*; the first race falls back to an expanding prior.
+- `entries` has 1,312 dev rows vs the champion's 1,311 (one entry with no derived finishing order); the
+  join is on `(race_id, driverId)` and asserts equality, so nothing is silently dropped.
+- **Fixed after review:** `predictions.parquet` now stores per-entry decoded predictions (6,555 rows,
+  5 variants) instead of per-race metric tables; the finisher metrics that a column-name collision had
+  silently dropped (`mae_fin`) are restored to `paired_gains.csv`.
 
 ## 6. Statistical uncertainty and multiplicity
 
-Seven configurations (4 C0 + 3 C1/C2). One interval excludes 0 — C2 L1 exact, unfavourably. No
-correction is needed for that conclusion: Holm can only widen intervals. The best point estimate among
-the decoders (C2 L2 MAE +0.009) has an interval [−0.010, +0.029] that includes 0 and is below any
-plausible effect size.
+Seven configurations (4 C0 + 3 C1/C2). On the primary exact/MAE family there are **no favourable
+intervals**; two adverse ones exist (C1 retiree MAE; C2 L1 retiree MAE touching 0). Holm has nothing to
+correct because no claim survives uncorrected. The earlier run's "C2 L1 exact excludes 0" is withdrawn:
+it rested on a bootstrap percentile of −8.4e−19.
 
 ## 7. Limitations
 
-- The refit hazard is under-specified relative to M07 (no weekend/practice features) and has no
-  laps-completed reliability term; the AUC comparison is therefore not "all possible hazards".
-- L2's definition treats `Disqualified` as a retirement; reasonable, but a choice.
-- Laps are only available 2023+ in this clone, so no in-race or historical-lap rung was run.
-- Post-hoc and exploratory: the hypothesis was chosen after D0, and even a pass would not have been
+- The refit hazard is under-specified by construction (above) and has no laps-based reliability term.
+- L2 treats `Disqualified` as a retirement; 2 rows.
+- Laps exist only for 2023+ here, so no in-race or historical-lap rung was run.
+- Post-hoc and exploratory: the hypothesis was chosen after D0, and even a pass would not be
   confirmatory.
 
 ## 8. Recommendation
 
-Retain `final`. Do not ship a retirement-aware decoder for the finishing order. The retirement channel
-is closed for **order** accuracy: the pre-race signal is too weak, and using it costs finisher accuracy.
-It remains justified for **probabilities** (RPS), where the simulator already uses it and improved
-scores — a different objective, already delivered in plan 2.
+Retain `final`. Do not ship a retirement-aware decoder for the finishing order: the pre-race signal is
+weak, and the coherent decoder either does nothing or costs retiree accuracy. The channel remains
+justified for **probabilities** (RPS), where the simulator already uses it and improved scores in
+plan 2 — a different objective, already delivered.
 
 ## 9. Review record
 
-_Pending: independent tester and skeptic passes are running against this run folder; findings will be
-appended before the commit that closes E4._
+**Skeptic** (independent, read-only) confirmed every stored number and the FAIL verdict, and found:
+- the hazard comparison is unfair to the refit (restricted feature set, cold start, C at grid edge) —
+  the framing is corrected in §2;
+- the original decoder double-counted finisher slots and produced expectations above `n` — **fixed**,
+  and the corrected run is this report's run;
+- `predictions.parquet` stored metric tables, not predictions — **fixed**;
+- finisher metrics were silently dropped by a column collision — **fixed**;
+- C2 L1's "interval excludes 0" was a floating-point artifact — **withdrawn**.
+The skeptic also reported the method card missing; `methodologies/E4_retirement/README.md` exists and was
+committed with the first run, before the review finished.
+
+**Tester:** independent tests and full-suite results are appended when the pass completes.
