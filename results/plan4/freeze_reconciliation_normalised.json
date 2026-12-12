@@ -1,0 +1,83 @@
+{
+  "env": {
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  },
+  "normalise_dates": true,
+  "files": {
+    "data/interim/plan3/laps.parquet": {
+      "exists": true,
+      "columns_missing": [
+        "position"
+      ],
+      "n_rows_frozen": 322579,
+      "n_rows_now": 100999
+    },
+    "data/interim/plan3/pits.parquet": {
+      "exists": true,
+      "columns_missing": [],
+      "n_rows_frozen": 13197,
+      "n_rows_now": 13197,
+      "digest_equal": true,
+      "n_groups_frozen": 271,
+      "n_groups_now": 271,
+      "n_groups_changed": 0,
+      "row_delta": 0
+    },
+    "data/processed/entries.parquet": {
+      "exists": true,
+      "columns_missing": [],
+      "n_rows_frozen": 5503,
+      "n_rows_now": 5504,
+      "digest_equal": false,
+      "n_groups_frozen": 272,
+      "n_groups_now": 272,
+      "n_groups_changed": 1,
+      "row_delta": 1
+    },
+    "data/processed/entries2.parquet": {
+      "exists": true,
+      "columns_missing": [],
+      "n_rows_frozen": 5503,
+      "n_rows_now": 5504,
+      "digest_equal": false,
+      "n_groups_frozen": 272,
+      "n_groups_now": 272,
+      "n_groups_changed": 272,
+      "row_delta": 1
+    },
+    "data/external/circuits.csv": {
+      "exists": true,
+      "columns_equal": true,
+      "n_rows_frozen": 32,
+      "n_rows_now": 32,
+      "changed_lines": [],
+      "n_rows_changed": 0
+    },
+    "data/external/lineage.csv": {
+      "exists": true,
+      "columns_equal": true,
+      "n_rows_frozen": 14,
+      "n_rows_now": 14,
+      "changed_lines": [],
+      "n_rows_changed": 0
+    },
+    "data/external/power_units.csv": {
+      "exists": true,
+      "columns_equal": true,
+      "n_rows_frozen": 133,
+      "n_rows_now": 133,
+      "changed_lines": [],
+      "n_rows_changed": 0
+    },
+    "data/external/scheduled_laps.csv": {
+      "exists": true,
+      "columns_equal": true,
+      "n_rows_frozen": 66,
+      "n_rows_now": 66,
+      "changed_lines": [],
+      "n_rows_changed": 0
+    }
+  },
+  "groups": {}
+}
