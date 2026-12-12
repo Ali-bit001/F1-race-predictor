@@ -11,6 +11,7 @@ metrics and the factorial, and none of that has changed since.
 | 1 | [`plan-1.md`](plan-1.md) | Can explicit separation of car strength, driver strength and circuit effects improve *out-of-time* F1 race-order prediction? | WP0–WP9 (WP1–WP8 done; WP9 extensions X1–X11 not done) | Done | `results/REPORT.md`, `results/leaderboard.csv` |
 | 2 | [`plan-2.md`](plan-2.md) | Which pre-race information, and which race structure, add predictive value beyond qualifying order? | P0–P8 | Done | `results/plan2/REPORT.md`, `results/plan2/leaderboard*.csv` |
 | 3 | [`plan-3.md`](plan-3.md) | Does information about *race* pace, as distinct from one-lap pace, and about car development improve the predicted finishing order beyond qualifying order, on races nobody has scored? | R0–R17 | Done and frozen (tag `plan3-freeze`); holdout open | `results/plan3/REPORT.md`, `results/plan3/*.csv` |
+| 4 | [`plan-4.md`](plan-4.md) | Does band-specialised selection, or a matrix calibrated on realised grid-slot mass, make the pre-race exact-position rate beat starting-grid order? | E0–E6 | E0/E1/E3 done (dev, post-hoc); E4/E5 need ingestion; E6 verified; no lever beats grid | `methodologies/E0_band_audit`, `E1_band_select`, `E3_matrix_calib` |
 
 ## What each plan concluded
 

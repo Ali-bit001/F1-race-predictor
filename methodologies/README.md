@@ -48,8 +48,13 @@ status `abandoned` and the reason — they are part of the record.
 | M20 | Race-craft traits and pit crew | Plan 3, amendment 2 | planned | | |
 | M21 | Neural-network control (optional, needs rule change) | Plan 3, amendment 2 | planned | | |
 | P3 | Final plan-3 pre-race model and freeze (R14) | Plan 3, section 4 | done (dev), frozen | reverse + M09 car pace history (a car-form proxy) survive leave-one-out; rho +0.0172 [-0.0002, +0.0340] vs latent_111 (lower bound at 0), MAE +0.119 [+0.013, +0.222]; exact 0.1512 vs grid 0.1638 (not beaten; the pace column costs -0.0185 exact); car-only penalty re-tune fails alone; S3 re-fitted RPS 0.1149 vs 0.1201 (both fits in-sample); all selected on dev, optimistic; holdout tests in HOLDOUT_PREREG.md | [P3_final](P3_final/README.md) |
+| E0 | Five-band exact-position audit | Plan 4 (measurement) | done | n/a — reproduces every stored exact rate at 0.0 | [E0_band_audit](E0_band_audit/README.md) |
+| E1 | Band-specialised selection, post-hoc recombination | Plan 4 | done (dev, post-hoc, no decision weight) | exact 0.1673 vs grid 0.1638: +0.34 pts [−3.07, +3.26]; null, fails the plan-4 §2 gate | [E1_band_select](E1_band_select/README.md) |
+| E3 | Matrix recalibration, post-hoc | Plan 4 | done (dev, post-hoc, exploratory) | 2022–23 D0 0.1318 → 0.1421 vs grid 0.1315: +1.06 [−1.79, +3.83]; RPS worse; below grid all-dev | [E3_matrix_calib](E3_matrix_calib/README.md) |
 
 M09–M21 and A3–A5 are specified in `docs/plans/plan-3.md` §4; M05 (ensemble) is taken up there too.
+E0–E6 are specified in `docs/plans/plan-4.md` §3 and take the `E` prefix. E1 and E3 combine already-
+scored predictions or matrices; they are post-hoc and carry no decision weight.
 M06–M08, A1 and A2 are specified in `docs/plans/plan-2.md` §4; their results are in `results/plan2/REPORT.md`.
 
 Extensions (X1–X11 in `docs/plans/plan-1.md` §7) get folders named `X<n>_<name>` when started.

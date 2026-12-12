@@ -475,7 +475,7 @@ def test_decision_text_and_stored_decision_consistent():
                 else "keep hyper-parameters tuned on 2021-23")
         assert v["decision"] == want
         assert v["n_races"] == 66
-    plan = (ROOT / "PLAN3.md").read_text(encoding="utf-8")
+    plan = (ROOT / "docs" / "plans" / "plan-3.md").read_text(encoding="utf-8")
     assert "95% bootstrap CI excluding 0" in plan
     readme = (A4 / "README.md").read_text(encoding="utf-8")
     assert "CI above 0" in readme and "5000" in readme

@@ -1,0 +1,361 @@
+{
+  "run_id": "20261212-0328_e0_band_audit",
+  "date": "20261212",
+  "git_commit": "4f2faa2+dirty",
+  "plan_reference": "docs/plans/plan-4.md \u00a73 E0",
+  "note": "Measurement only (E0 acceptance: table stored, no model fitted). No paired intervals computed; no improvement claimed. Third look is descriptive, no decision weight.",
+  "bands": {
+    "exact_1_3": [
+      1,
+      3
+    ],
+    "exact_4_6": [
+      4,
+      6
+    ],
+    "exact_7_10": [
+      7,
+      10
+    ],
+    "exact_11_15": [
+      11,
+      15
+    ],
+    "exact_16p": [
+      16,
+      10000
+    ]
+  },
+  "models": [
+    "grid",
+    "latent_111",
+    "reverse_only",
+    "final"
+  ],
+  "blocks": {
+    "dev": {
+      "grid": {
+        "per_race_mean": {
+          "exact_1_3": 0.3585858585858586,
+          "exact_4_6": 0.1919191919191919,
+          "exact_7_10": 0.12121212121212122,
+          "exact_11_15": 0.12121212121212122,
+          "exact_16p": 0.10681818181818181
+        },
+        "overall_per_race_mean": 0.16383572567783092,
+        "pooled": {
+          "exact_1_3": 0.35858585858585856,
+          "exact_4_6": 0.1919191919191919,
+          "exact_7_10": 0.12121212121212122,
+          "exact_11_15": 0.12121212121212122,
+          "exact_16p": 0.1059190031152648,
+          "overall": 0.16399694889397406
+        },
+        "n_races": 66
+      },
+      "latent_111": {
+        "per_race_mean": {
+          "exact_1_3": 0.25757575757575757,
+          "exact_4_6": 0.13636363636363635,
+          "exact_7_10": 0.14393939393939395,
+          "exact_11_15": 0.1090909090909091,
+          "exact_16p": 0.09469696969696971
+        },
+        "overall_per_race_mean": 0.13967304625199362,
+        "pooled": {
+          "exact_1_3": 0.25757575757575757,
+          "exact_4_6": 0.13636363636363635,
+          "exact_7_10": 0.14393939393939395,
+          "exact_11_15": 0.10909090909090909,
+          "exact_16p": 0.09657320872274143,
+          "overall": 0.13958810068649885
+        },
+        "n_races": 66
+      },
+      "reverse_only": {
+        "per_race_mean": {
+          "exact_1_3": 0.4393939393939394,
+          "exact_4_6": 0.1767676767676768,
+          "exact_7_10": 0.125,
+          "exact_11_15": 0.10909090909090911,
+          "exact_16p": 0.09696969696969697
+        },
+        "overall_per_race_mean": 0.16965709728867623,
+        "pooled": {
+          "exact_1_3": 0.4393939393939394,
+          "exact_4_6": 0.17676767676767677,
+          "exact_7_10": 0.125,
+          "exact_11_15": 0.10909090909090909,
+          "exact_16p": 0.09657320872274143,
+          "overall": 0.16933638443935928
+        },
+        "n_races": 66
+      },
+      "final": {
+        "per_race_mean": {
+          "exact_1_3": 0.36363636363636365,
+          "exact_4_6": 0.18686868686868685,
+          "exact_7_10": 0.08333333333333333,
+          "exact_11_15": 0.11515151515151516,
+          "exact_16p": 0.0893939393939394
+        },
+        "overall_per_race_mean": 0.15115629984051038,
+        "pooled": {
+          "exact_1_3": 0.36363636363636365,
+          "exact_4_6": 0.18686868686868688,
+          "exact_7_10": 0.08333333333333333,
+          "exact_11_15": 0.11515151515151516,
+          "exact_16p": 0.09034267912772585,
+          "overall": 0.15102974828375287
+        },
+        "n_races": 66
+      }
+    },
+    "third_look": {
+      "grid": {
+        "per_race_mean": {
+          "exact_1_3": 0.36764705882352944,
+          "exact_4_6": 0.2156862745098039,
+          "exact_7_10": 0.13602941176470587,
+          "exact_11_15": 0.0823529411764706,
+          "exact_16p": 0.10913865546218487
+        },
+        "overall_per_race_mean": 0.16244795366312398,
+        "pooled": {
+          "exact_1_3": 0.36764705882352944,
+          "exact_4_6": 0.21568627450980393,
+          "exact_7_10": 0.13602941176470587,
+          "exact_11_15": 0.08235294117647059,
+          "exact_16p": 0.10989010989010989,
+          "overall": 0.16184971098265896
+        },
+        "n_races": 68
+      },
+      "latent_111": {
+        "per_race_mean": {
+          "exact_1_3": 0.338235294117647,
+          "exact_4_6": 0.18137254901960784,
+          "exact_7_10": 0.12867647058823528,
+          "exact_11_15": 0.07941176470588236,
+          "exact_16p": 0.09138655462184875
+        },
+        "overall_per_race_mean": 0.14584500466853406,
+        "pooled": {
+          "exact_1_3": 0.3382352941176471,
+          "exact_4_6": 0.18137254901960784,
+          "exact_7_10": 0.12867647058823528,
+          "exact_11_15": 0.07941176470588235,
+          "exact_16p": 0.08791208791208792,
+          "overall": 0.14450867052023122
+        },
+        "n_races": 68
+      },
+      "reverse_only": {
+        "per_race_mean": {
+          "exact_1_3": 0.33333333333333326,
+          "exact_4_6": 0.18137254901960786,
+          "exact_7_10": 0.14338235294117646,
+          "exact_11_15": 0.07941176470588236,
+          "exact_16p": 0.10259103641456584
+        },
+        "overall_per_race_mean": 0.15036292826540504,
+        "pooled": {
+          "exact_1_3": 0.3333333333333333,
+          "exact_4_6": 0.18137254901960784,
+          "exact_7_10": 0.14338235294117646,
+          "exact_11_15": 0.07941176470588235,
+          "exact_16p": 0.0989010989010989,
+          "overall": 0.1495664739884393
+        },
+        "n_races": 68
+      },
+      "final": {
+        "per_race_mean": {
+          "exact_1_3": 0.29901960784313725,
+          "exact_4_6": 0.15686274509803919,
+          "exact_7_10": 0.1213235294117647,
+          "exact_11_15": 0.0735294117647059,
+          "exact_16p": 0.11985294117647059
+        },
+        "overall_per_race_mean": 0.1414242491254875,
+        "pooled": {
+          "exact_1_3": 0.29901960784313725,
+          "exact_4_6": 0.1568627450980392,
+          "exact_7_10": 0.1213235294117647,
+          "exact_11_15": 0.07352941176470588,
+          "exact_16p": 0.12087912087912088,
+          "overall": 0.14089595375722544
+        },
+        "n_races": 68
+      }
+    }
+  },
+  "checks_vs_stored_exact": {
+    "dev:grid": {
+      "recomputed": 0.16383572567783092,
+      "stored": 0.16383572567783092,
+      "abs_diff": 0.0,
+      "ok": true
+    },
+    "dev:latent_111": {
+      "recomputed": 0.13967304625199362,
+      "stored": 0.13967304625199362,
+      "abs_diff": 0.0,
+      "ok": true
+    },
+    "dev:reverse_only": {
+      "recomputed": 0.16965709728867623,
+      "stored": 0.16965709728867623,
+      "abs_diff": 0.0,
+      "ok": true
+    },
+    "dev:final": {
+      "recomputed": 0.15115629984051038,
+      "stored": 0.15115629984051038,
+      "abs_diff": 0.0,
+      "ok": true
+    },
+    "third_look:grid": {
+      "recomputed": 0.16244795366312398,
+      "stored": 0.16244795366312398,
+      "abs_diff": 0.0,
+      "ok": true
+    },
+    "third_look:latent_111": {
+      "recomputed": 0.14584500466853406,
+      "stored": 0.14584500466853406,
+      "abs_diff": 0.0,
+      "ok": true
+    },
+    "third_look:reverse_only": {
+      "recomputed": 0.15036292826540504,
+      "stored": 0.15036292826540504,
+      "abs_diff": 0.0,
+      "ok": true
+    },
+    "third_look:final": {
+      "recomputed": 0.1414242491254875,
+      "stored": 0.1414242491254875,
+      "abs_diff": 0.0,
+      "ok": true
+    }
+  },
+  "sources": {
+    "dev": {
+      "grid": {
+        "run_id": "20261116-2028_m17_grid_free_dev",
+        "run_dir": "methodologies\\M17_decoding\\results\\20261116-2028_m17_grid_free_dev",
+        "label": "m17_grid_free",
+        "leaderboard": "results/plan3/leaderboard.csv",
+        "stored_exact_mean": 0.16383572567783092,
+        "stored_exact_source": "per_race_metrics.csv",
+        "n_races": 66,
+        "seasons": [
+          2021,
+          2022,
+          2023
+        ]
+      },
+      "latent_111": {
+        "run_id": "20261115-1847_latent_111_dev",
+        "run_dir": "methodologies\\M03_latent_strength\\results\\20261115-1847_latent_111_dev",
+        "label": "latent_111",
+        "leaderboard": "results/leaderboard.csv",
+        "stored_exact_mean": 0.13967304625199362,
+        "stored_exact_source": "recomputed_from_stored_predictions (no exact column stored)",
+        "n_races": 66,
+        "seasons": [
+          2021,
+          2022,
+          2023
+        ]
+      },
+      "reverse_only": {
+        "run_id": "20261116-2036_m11_latent_111_reverse_dev",
+        "run_dir": "methodologies\\M11_likelihood_variants\\results\\20261116-2036_m11_latent_111_reverse_dev",
+        "label": "m11_latent_111_reverse",
+        "leaderboard": "results/plan3/leaderboard.csv",
+        "stored_exact_mean": 0.16965709728867623,
+        "stored_exact_source": "per_race_metrics.csv",
+        "n_races": 66,
+        "seasons": [
+          2021,
+          2022,
+          2023
+        ]
+      },
+      "final": {
+        "run_id": "20261118-0705_p3_final_model_dev",
+        "run_dir": "methodologies\\P3_final\\results\\20261118-0705_p3_final_model_dev",
+        "label": "p3_final_model",
+        "leaderboard": "results/plan3/leaderboard.csv",
+        "stored_exact_mean": 0.15115629984051038,
+        "stored_exact_source": "per_race_metrics.csv",
+        "n_races": 66,
+        "seasons": [
+          2021,
+          2022,
+          2023
+        ]
+      }
+    },
+    "third_look": {
+      "grid": {
+        "stored_exact_mean": 0.16244795366312398,
+        "n_races": 68,
+        "seasons": [
+          2024,
+          2025,
+          2026
+        ],
+        "blocks": [
+          "test_shift",
+          "test_stable"
+        ]
+      },
+      "latent_111": {
+        "stored_exact_mean": 0.14584500466853406,
+        "n_races": 68,
+        "seasons": [
+          2024,
+          2025,
+          2026
+        ],
+        "blocks": [
+          "test_shift",
+          "test_stable"
+        ]
+      },
+      "reverse_only": {
+        "stored_exact_mean": 0.15036292826540504,
+        "n_races": 68,
+        "seasons": [
+          2024,
+          2025,
+          2026
+        ],
+        "blocks": [
+          "test_shift",
+          "test_stable"
+        ]
+      },
+      "final": {
+        "stored_exact_mean": 0.1414242491254875,
+        "n_races": 68,
+        "seasons": [
+          2024,
+          2025,
+          2026
+        ],
+        "blocks": [
+          "test_shift",
+          "test_stable"
+        ]
+      },
+      "_source": {
+        "predictions": "methodologies/P3_final/results/20261118-1407_p3_R15_score/predictions.parquet",
+        "per_race_metrics": "methodologies/P3_final/results/20261118-1407_p3_R15_score/per_race_metrics.csv"
+      }
+    }
+  }
+}

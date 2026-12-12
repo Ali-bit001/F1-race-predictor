@@ -1,0 +1,40 @@
+# E1 band-specialised selection (plan 4, docs/plans/plan-4.md section 3, E1).
+# Stored walk-forward predictions only: nothing is fitted, no network, no ingestion.
+plan_reference: docs/plans/plan-4.md §3 E1
+work_package: E1
+split: dev
+split_label: dev 2021-23 (66 races)
+rule:
+  primary: "places 1-3 from reverse_only ordering; places 4+ = remaining drivers ordered by latent_111 score"
+  mirror: "places 1-3 from latent_111 ordering; places 4+ = remaining drivers ordered by reverse_only score"
+  k_top: 3
+  fixed_before_scoring: true
+  note: "Cut at 3 fixed in advance (plan-4 section 2 decision rule / section 3 E1). The mirror is a control, not a tuning alternative; no other cut is scored."
+parents:
+  reverse_only:
+    display_name: reverse_only
+    leaderboard: results/plan3/leaderboard.csv
+    label: m11_latent_111_reverse
+    split: dev
+    note: "M11 reverse-likelihood latent_111 (frozen plan-1 hyperparameters, walk-forward refit every race). Scores identical (max diff 0.0, 1311 entries) to the P3-family reverse_only dev chain stored as p3_loo_r1_minus_pace_hist."
+  latent_111:
+    display_name: latent_111
+    leaderboard: results/plan3/leaderboard.csv
+    label: m11_ref_latent_111
+    split: dev
+    note: "Reference latent_111 (forward Plackett-Luce, cell 111). Scores identical (max diff 0.0, 1311 entries) to the plan-1 M03 latent_111 dev run (results/leaderboard.csv label latent_111) and to p3_ref_latent_111."
+grid_reference:
+  leaderboard: results/plan3/leaderboard.csv
+  label: m17_grid_free
+  split: dev
+  note: "Stored outcome-free grid run (m17_grid_free). Its score is also recomputed as pitlane.plan3.decode.grid_utility(grid, driverId) and checked equal (max diff 0.0); the recomputed utility is used for the grid race table so the reference does not depend on stored row order."
+ranking: outcome-free (pitlane.plan3.runutil.outcome_free; ties broken by driverId, never row order)
+band_definition: "pitlane.plan3.attribution.exact_by_band via race_table: share of entries whose ACTUAL place lies in the band (1-3, 4-10, 11+) that were predicted at exactly that place; overall exact is the per-race share over all entries"
+bootstrap: {n_boot: 10000, seed: 0}
+metrics: [exact, exact_1_3, exact_4_10, exact_11p]
+variants:
+  band_primary: "1-3 reverse_only, 4+ latent_111 (primary rule)"
+  band_mirror: "1-3 latent_111, 4+ reverse_only (control)"
+  reverse_only: "parent alone (outcome-free ranking of stored scores)"
+  latent_111: "parent alone (outcome-free ranking of stored scores)"
+output_folder: methodologies/E1_band_select/results/<run_id>/

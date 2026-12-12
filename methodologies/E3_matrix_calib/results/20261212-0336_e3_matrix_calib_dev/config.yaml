@@ -1,0 +1,114 @@
+plan_reference: "docs/plans/plan-4.md \xA71, \xA73 E3"
+work_package: E3
+status: done (dev, post-hoc, exploratory)
+split: dev
+split_label: dev 2021-23 (66 races); temperature fit block = 2021 (22 races), primary
+  eval block = 2022-23 (44 races)
+sources:
+  matrices: methodologies/M17_decoding/results/20261116-2028_m17_D0_dev/position_matrices.npz
+  matrices_note: 66 races keyed by race_id (str), 20x20 mostly (19x19 where a race
+    has 19 entries), doubly stochastic (1000 simulator draws). Stored by M17 run.py
+    from the frozen plan-2 S3 parameters.
+  predictions: methodologies/M17_decoding/results/20261116-2028_m17_D0_dev/predictions.parquet
+  predictions_note: 'Entry metadata aligned ROW-FOR-ROW with the matrices (M17 wrote
+    both from the same race loop; verified: stored score == -E[position] of the stored
+    matrix, max diff 0.0). Row order is finishing order, i.e. the outcome; it is never
+    used for ranking -- all tie-breaks key on driverId. pos/classified are read for
+    scoring only. No other file is read.'
+method:
+  tempering: "P' \u221D P^(1/T) per row (zeros stay zero: P=0 cells remain 0 for every\
+    \ T>0, computed in log space so small T does not overflow/underflow to all-zero\
+    \ rows)"
+  fit_block: 2021
+  eval_block:
+  - 2022
+  - 2023
+  fit_note: 'The brief''s moment rule ("choose T so predicted mean grid-slot mass
+    equals the realised rate on the fit block") has NO solution on 2021: as T -> 0
+    the tempered slot mass tends to the share of drivers whose grid slot is (tied-)row-argmax
+    of P, which on 2021 is 0.2174 pooled, below the realised 2021 rate 0.2288. So
+    T is fitted instead by maximising the Bernoulli log-likelihood of the realised
+    grid-slot indicator under the tempered slot probabilities, pooled over 2021 entries
+    (the proper-scoring analogue of the same calibration target; a mean-of-races version
+    gives the same T to 4 decimals). The shortfall is reported, not hidden: even at
+    T -> 0 the 2021 slot mass cannot reach the realised rate, and at the fitted T
+    it is 0.1433 vs 0.2288 realised on 2021. On the 2022-23 eval block the fitted
+    T lands the slot mass almost exactly on the realised rate (0.1333 vs 0.1316 pooled);
+    that is an out-of-sample observation, not a fit.'
+  bounds:
+  - 0.02
+  - 3.0
+  bounds_note: T=1 is the identity (stored matrix). T<1 sharpens; T>1 flattens.
+  decoders:
+    D0: sort by -E[position] of the (possibly tempered) matrix; exact ties broken
+      by driverId (pitlane.plan3.decode.decode_d1(P, driverId)). At T=1 this reproduces
+      the stored M17 D0_free run.
+    D2: assignment maximising summed exact-place probability (pitlane.plan3.decode.decode_d2(P,
+      driverId)); driverId is the outcome-free tie key per the E3 brief (M17 attribution
+      convention).
+    grid: starting-grid order (pitlane.plan3.decode.grid_utility(grid, driverId));
+      pit-lane starts (grid 0) to the back.
+  blend_diagnostic:
+    w: 0.2
+    note: M17 in-sample diagnostic ((1-w)*P + w*point-mass-at-grid-slot, decoded with
+      D2) recomputed with outcome-free driverId ties, now WITH paired per-race 95%
+      bootstrap CIs vs D2-base and vs grid, on all-dev and on 2022-23 (the w=0.2 value
+      itself was selected in-sample on all-dev by M17, so even its 2022-23 read is
+      not a clean out-of-sample number; reported descriptively).
+ranking: outcome-free (ties broken by driverId, never row order)
+band_definition: 'pitlane.plan3.attribution.exact_by_band via race_table: share of
+  entries whose ACTUAL place lies in the band (1-3, 4-10, 11+) that were predicted
+  at exactly that place; overall exact is the per-race share over all entries'
+metrics:
+- exact
+- exact_1_3
+- exact_4_10
+- exact_11p
+- rps
+rps_definition: pitlane.evaluation.metrics.rps_score of the (tempered) matrix per
+  race, mean over races; lower is better. RPS is a property of the matrix, not the
+  decoder (identical for D0/D2/grid rows at the same T -- the grid row carries no
+  matrix of its own; its RPS column repeats the tempered matrix's RPS and is not interpreted).
+bootstrap:
+  n_boot: 10000
+  seed: 0
+comparisons: "stored constants for reference: grid (outcome-free) exact 0.1638 all-dev,\
+  \ stored D0 (plan-2 convention) 0.1357 -- both reproduced/computed in run.py; failure\
+  \ line per plan-4 \xA73 E3: recalibrated exact cannot exceed 0.1654% (the in-sample\
+  \ blend w=0.20 number 16.54% from M17)"
+output_folder: methodologies/E3_matrix_calib/results/<run_id>/
+outputs:
+- config.yaml (snapshot incl. resolved sources and fitted T)
+- metrics.json (fit, slot mass, exact/bands/RPS before-after by block, paired gains
+  with CIs, blend diagnostic, reproduction checks)
+- per_race_metrics.csv (variant x race: exact, bands, rps, spearman, mae + block/fit_role
+    columns)
+- grid_slot_mass.csv (per race: predicted slot mass before/after, realised slot rate;
+    pooled + mean-of-races summaries in metrics.json)
+- predictions.parquet (variant x entry scores so every number is recomputable)
+- paired_gains.csv
+- git_commit.txt
+git_commit: 4f2faa2+dirty
+run_id: 20261212-0336_e3_matrix_calib_dev
+sources_resolved:
+  n_races: 66
+  n_entries: 1311
+  seasons:
+    '2021': 22
+    '2022': 22
+    '2023': 22
+  max_abs_diff_stored_score_minus_neg_Epos: 0.0
+  matrix_shapes:
+  - 19x19
+  - 20x20
+  matrices_path: methodologies/M17_decoding/results/20261116-2028_m17_D0_dev/position_matrices.npz
+  predictions_path: methodologies/M17_decoding/results/20261116-2028_m17_D0_dev/predictions.parquet
+fitted_temperature:
+  T_fit: 0.6873719887071342
+  moment_root: null
+  T_fit_mean_of_races_variant: 0.6873449564912353
+  slot_nll_at_Tfit: 0.5641604412661694
+  slot_nll_at_T1: 0.5717872301076323
+  limit_slot_mass_T0_pooled: 0.21739130434782608
+  realised_pooled_fit: 0.2288329519450801
+  moment_feasible: false
