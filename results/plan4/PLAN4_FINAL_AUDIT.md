@@ -141,10 +141,13 @@ config, `HOLDOUT_PREREG.md` and `FREEZE.md` unmodified — intentionally, since 
 
 ## 9. Remaining blockers, ordered
 
-1. **Freeze/data divergence** — `entries`/`entries2` row hashes differ in all 272 frozen groups and
-   `laps` lost `position`. Either restore a build equal to the freeze snapshot, or explain the difference
-   row-by-row and record a new freeze amendment **before** any holdout scoring. Blocks T4 and any claim of
-   reproducibility.
+1. **Freeze/data divergence — now audited, still blocking.** See
+   `results/plan4/FREEZE_RECONCILIATION_REPORT.md` (decision **C**): pits and all four external tables
+   reproduce exactly; `entries` differs only by the `date` dtype resolution (`us` vs `ns`) plus **one added
+   row** in race 200; `entries2` differs in all 272 groups with no reconciling column (value change in
+   derived weekend features, raw inputs overwritten); `laps` is not reproducible (322,579 → 100,999 rows,
+   2014–2022 never re-downloaded, `position` absent). The holdout stays blocked; old and new results are not
+   comparable; no freeze amendment is possible yet.
 2. **Suite triage follow-ups** — `leakage_plan2` (3) needs root-cause work; the hash-drift families will
    pass once (1) is resolved.
 3. **Historical laps 2014–2022** — resumable ingest (~120 races), then `--tables`; also restores
