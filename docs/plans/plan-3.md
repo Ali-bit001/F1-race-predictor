@@ -1,6 +1,6 @@
 # PitLane — Research Plan 3: race pace, car development and a clean test
 
-Follows [`PLAN.md`](PLAN.md) and [`PLAN2.md`](PLAN2.md). Everything not changed here still applies: CPU only,
+Follows [`plan-1.md`](plan-1.md) and [`plan-2.md`](plan-2.md). Everything not changed here still applies: CPU only,
 no neural networks, explainable predictions, walk-forward evaluation, paired per-race statistics, no
 temporal leakage, the working rules in `CLAUDE.md`, and the run conventions in
 `.claude/skills/pitlane-run/SKILL.md`.
@@ -496,7 +496,7 @@ grid order on dev; that would mean the simulator's position probabilities carry 
 
 - Henderson and Kirrane (2018), *A comparison of truncated and time-weighted Plackett–Luce models for probabilistic forecasting of Formula One results*, Bayesian Analysis 13(2).
 - *On Bayesian inference for the Extended Plackett–Luce model*, arXiv 2002.05953.
-- van Kesteren and Bergkamp (2023), *Bayesian analysis of Formula One race results: disentangling driver skill and constructor advantage*, Journal of Quantitative Analysis in Sports 19(4). (`PLAN.md` §9 names the second author incorrectly; corrected there.)
+- van Kesteren and Bergkamp (2023), *Bayesian analysis of Formula One race results: disentangling driver skill and constructor advantage*, Journal of Quantitative Analysis in Sports 19(4). (`plan-1.md` §9 names the second author incorrectly; corrected there.)
 - Heilmeier, Graf, Betz and Lienkamp (2020), *Application of Monte Carlo methods to consider probabilistic effects in a race simulation for circuit motorsport*, Applied Sciences 10(12); TUMFTM `race-simulation` repository and timing database.
 - FIA, "Car Presentation Submissions" documents per event.
 - Public repositories noted for ideas only: MonashDeepNeuron/F1-Zoom, 2fst4u/f1predictor (two-stage), MallamTeja/f1_models (monotone constraints).

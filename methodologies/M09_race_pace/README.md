@@ -1,7 +1,7 @@
 # M09 — Race-pace model (exploratory, post-gate)
 
 **Status:** done (R6, dev only). Exploratory: counted only if the fresh holdout confirms it.
-**Plan reference:** PLAN3.md Amendment 3 item 6, §4 M09, §5
+**Plan reference:** docs/plans/plan-3.md Amendment 3 item 6, §4 M09, §5
 **Factors:** latent_111 (F1 on, F2 on, F3 on) and gbm_100 (F1 on with decayed features at half-life 32, F2 off, F3 off) plus the columns below in the weekend term / as extra columns
 
 ## Status of the evidence

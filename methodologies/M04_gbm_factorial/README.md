@@ -1,6 +1,6 @@
 # M04 — GBM 2x2x2 factorial (Family G, robustness)
 
-**Status:** run (see results below) · **Plan reference:** PLAN.md section 4 · **Role:** Does the conclusion survive on a conventional strong model?
+**Status:** run (see results below) · **Plan reference:** docs/plans/plan-1.md section 4 · **Role:** Does the conclusion survive on a conventional strong model?
 **Factors:** all 8 cells (000/001 reported as M01/M02)
 
 ## Hypothesis
@@ -23,4 +23,4 @@ tuning grids in `results/tuning_<cell>.csv`. Cross-method comparison: `/results/
 See `results/REPORT.md` section for this method and the dated entries in `experiments/LOG.md`.
 
 ## Open questions / next tries
-See PLAN.md section 7 (extensions X1-X11).
+See docs/plans/plan-1.md section 7 (extensions X1-X11).

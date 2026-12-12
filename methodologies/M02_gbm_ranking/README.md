@@ -1,6 +1,6 @@
 # M02 — GBM ranking (LambdaRank)
 
-**Status:** run (see results below) · **Plan reference:** PLAN.md section 4 · **Role:** Deck Baseline 3
+**Status:** run (see results below) · **Plan reference:** docs/plans/plan-1.md section 4 · **Role:** Deck Baseline 3
 **Factors:** F3 only (cell 001)
 
 ## Hypothesis
@@ -23,4 +23,4 @@ tuning grids in `results/tuning_<cell>.csv`. Cross-method comparison: `/results/
 See `results/REPORT.md` section for this method and the dated entries in `experiments/LOG.md`.
 
 ## Open questions / next tries
-See PLAN.md section 7 (extensions X1-X11).
+See docs/plans/plan-1.md section 7 (extensions X1-X11).

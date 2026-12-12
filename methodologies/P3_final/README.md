@@ -1,7 +1,7 @@
 # P3_final — final plan-3 pre-race model and freeze preparation
 
 **Status:** done (dev only); frozen. Holdout scoring rules: `HOLDOUT_PREREG.md`. Freeze record: `FREEZE.md`.
-**Plan reference:** PLAN3.md §4 "Final model", §5 attribution protocol and decision rules, §6 R14
+**Plan reference:** docs/plans/plan-3.md §4 "Final model", §5 attribution protocol and decision rules, §6 R14
 **Factors:** F1 dynamic = on · F2 decomposition = on · F3 ranking = on (latent cell 111, reverse likelihood)
 
 ## Hypothesis

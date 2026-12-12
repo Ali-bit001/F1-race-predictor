@@ -1,6 +1,6 @@
 # A1 — Ceiling analysis (analysis, not a model)
 
-**Status:** run · **Plan reference:** PLAN2.md §4 (A1) · **Role:** how much order accuracy is left to gain, and the gate for plan 2's headline metric
+**Status:** run · **Plan reference:** docs/plans/plan-2.md §4 (A1) · **Role:** how much order accuracy is left to gain, and the gate for plan 2's headline metric
 
 ## Hypothesis
 If a race-pace oracle beats the plan-1 proposed model by less than 0.03 rho on finishers, order accuracy is saturated and probabilities are the headline.

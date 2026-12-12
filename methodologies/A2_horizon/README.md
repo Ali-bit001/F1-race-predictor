@@ -1,6 +1,6 @@
 # A2 — Forecast-horizon analysis (plan-1 extension X1)
 
-**Status:** run · **Plan reference:** PLAN2.md §4 (A2) · **Role:** where do the three plan-1 factors matter?
+**Status:** run · **Plan reference:** docs/plans/plan-2.md §4 (A2) · **Role:** where do the three plan-1 factors matter?
 **Factors:** full 2×2×2 factorial of family L at H0 (history only); two cells at H1 (history + practice)
 
 ## Hypothesis

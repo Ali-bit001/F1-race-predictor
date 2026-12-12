@@ -1,7 +1,7 @@
 # M12 — Two-stage Friday forecast (predict qualifying, then feed it to the frozen H2 model)
 
 **Status:** done (R10; dev 2021-23 only; the test blocks and the fresh holdout are not scored)
-**Plan reference:** PLAN3.md §4 (M12), §5, §6 (R10); horizons H0/H1/H2 from PLAN2.md §4
+**Plan reference:** docs/plans/plan-3.md §4 (M12), §5, §6 (R10); horizons H0/H1/H2 from docs/plans/plan-2.md §4
 **Factors:** the H2 model is `latent_111` (F1 dynamic = on, F2 decomposition = on, F3 ranking = on)
 
 ## Expected gain and failure criterion (written before the first run)
@@ -12,7 +12,7 @@ qualifying position into a model fitted on real qualifying) but no new informati
 Failure: the paired 95% bootstrap CI of the gain over the plan-2 H1 reference on the same dev races includes 0 or is negative. Primary
 metrics rho and MAE, each with its own verdict; exact-position rate overall, on classified entries and by actual place (1-3, 4-10, 11+) is reported
 too. `results/plan3/attribution.csv` has one `verdict` column: it holds the rho verdict; all verdicts are in `results/verdicts.csv`.
-**Sample:** practice laps exist in reality for 2021-22 as well, but they are not in our data: FastF1 timing needs a login and OpenF1 starts in 2023 (PLAN2.md:240), so practice features exist for 2023 only.
+**Sample:** practice laps exist in reality for 2021-22 as well, but they are not in our data: FastF1 timing needs a login and OpenF1 starts in 2023 (docs/plans/plan-2.md:240), so practice features exist for 2023 only.
 On the development block the comparison is therefore **one season: 21 races of 2023** (the 22nd, race_id 193 = round 12 of 2023, has no practice data). It is one season, not a general result.
 The 44 races of 2021-22 (H1 = H0, no practice columns) are reported separately as descriptive only. Note that the `no_practice_2021_22` subset in the csv files and the run output is
 **45 races: those 44 plus race 193 of 2023**; the label is wrong, and the card gives the true 44-race numbers (computed afterwards from the stored per-race tables, same bootstrap, seed 0; not in the csv files).

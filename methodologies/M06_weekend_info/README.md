@@ -1,6 +1,6 @@
 # M06 — Weekend-information models (plan 2 main model)
 
-**Status:** run · **Plan reference:** PLAN2.md §3–§4 · **Role:** tests whether practice, richer qualifying, sprint and weather information add value beyond qualifying position
+**Status:** run · **Plan reference:** docs/plans/plan-2.md §3–§4 · **Role:** tests whether practice, richer qualifying, sprint and weather information add value beyond qualifying position
 **Factors:** cells `000` and `111` of both families (F1 dynamic · F2 decomposition · F3 ranking), at information set H3
 
 ## Hypothesis

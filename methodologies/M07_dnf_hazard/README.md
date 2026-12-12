@@ -1,6 +1,6 @@
 # M07 — DNF hazard model
 
-**Status:** run · **Plan reference:** PLAN2.md §4 · **Role:** retirement probabilities for the simulator (M08) and a stand-alone probabilistic target
+**Status:** run · **Plan reference:** docs/plans/plan-2.md §4 · **Role:** retirement probabilities for the simulator (M08) and a stand-alone probabilistic target
 **Factors:** n/a (not a ranking model)
 
 ## Hypothesis

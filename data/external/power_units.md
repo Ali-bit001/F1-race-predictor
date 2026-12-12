@@ -1,6 +1,6 @@
 # power_units.csv - engine supplier per constructor per season (2014-2026)
 
-Hand table for M14 supplier pooling (PLAN3.md Amendment 3 item 4, section 3, section 4 M14).
+Hand table for M14 supplier pooling (docs/plans/plan-3.md Amendment 3 item 4, section 3, section 4 M14).
 Built 2026-11-17. 133 rows, one per (season, constructorId) present in data/processed/entries.parquet;
 the join covers all 5503 entry rows with no missing and no extra keys.
 

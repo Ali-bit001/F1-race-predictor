@@ -1,6 +1,6 @@
 # M01 — Direct regression (RF and LightGBM)
 
-**Status:** run (see results below) · **Plan reference:** PLAN.md section 4 · **Role:** Deck Baseline 2
+**Status:** run (see results below) · **Plan reference:** docs/plans/plan-1.md section 4 · **Role:** Deck Baseline 2
 **Factors:** all OFF (cell 000)
 
 ## Hypothesis
@@ -23,4 +23,4 @@ tuning grids in `results/tuning_<cell>.csv`. Cross-method comparison: `/results/
 See `results/REPORT.md` section for this method and the dated entries in `experiments/LOG.md`.
 
 ## Open questions / next tries
-See PLAN.md section 7 (extensions X1-X11).
+See docs/plans/plan-1.md section 7 (extensions X1-X11).

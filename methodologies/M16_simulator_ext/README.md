@@ -1,7 +1,7 @@
 # M16 — Simulator extensions S4-S7 (probabilities)
 
 **Status:** done (R12, run `20261117-0652_*`; revision `20261117-1530_*`); dev 2021-23 only. The test blocks and the fresh holdout are not scored.
-**Plan reference:** PLAN3.md §4 (M16), §5 (declared interaction S6 x D2), §6 (R12)
+**Plan reference:** docs/plans/plan-3.md §4 (M16), §5 (declared interaction S6 x D2), §6 (R12)
 **Factors:** plan-2 simulator S3 on the `latent_111` weekend score (F1 dynamic on, F2 decomposition on, F3 ranking on); S7 changes the latent model itself.
 
 **Provenance (honest record).** This folder is untracked and has no commit of its own. The sections "Reading of the plan" and "Expected gain and failure criteria" were written before the first run, but the README file was edited after it (its timestamp is later than the 06:52 run, and the Results sections were written afterwards). `run.py` and `config.yaml` were edited after the 06:52 run (the `descriptive` key and mode, the fixed final print, and the `--s7rps` mode), so the git stamp recorded in the run folders (`1db3fdc+dirty`) refers to an earlier state of these two files. The R12 revision (S7 re-selected by RPS) was prompted by a skeptic review: the original S7 selection used Spearman, not RPS as PLAN3 §4 requires; that was my deviation.

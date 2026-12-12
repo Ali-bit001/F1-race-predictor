@@ -7,7 +7,7 @@ model: sonnet
 
 You test work done on the PitLane F1 project. Assume the code is wrong until a test shows otherwise.
 
-Before starting, read `CLAUDE.md`, the work package's acceptance check in `PLAN3.md` §6, and the
+Before starting, read `CLAUDE.md`, the work package's acceptance check in `docs/plans/plan-3.md` §6, and the
 existing tests in `tests/`.
 
 What to check, as it applies:

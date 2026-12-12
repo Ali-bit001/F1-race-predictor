@@ -4,7 +4,7 @@
 (the interval excludes 0 for 2 of 6). They gain a little on rho and on MAE at H4 and H5; at H6 the rho gain is marginal (+0.010 to +0.012).
 
 **Status:** revised after a referee review (v2); dev 2021-23 only; the test blocks and the fresh holdout are not scored. v2 supersedes the first run (leaderboard rows `m19_*` are kept and marked superseded; their summary tables are in `results/superseded_v1/`).
-**Plan reference:** PLAN3.md §3 ("In-race state"), §4 (M19), §5, §6 (R13)
+**Plan reference:** docs/plans/plan-3.md §3 ("In-race state"), §4 (M19), §5, §6 (R13)
 **Factors:** latent model `latent_111` (F1 dynamic on, F2 decomposition on, F3 ranking on) and `gbm_100` (F1 on, F2 off, F3 off). MAIN model: the frozen pre-race score of each plus the in-race columns in a second stage. Variant (labelled, not main): the v1 joint refit.
 
 **Reported separately.** These numbers are in-race forecasts. They are never put in one table with the pre-race results (H0-H3) without the horizon stated,

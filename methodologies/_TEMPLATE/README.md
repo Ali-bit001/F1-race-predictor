@@ -1,7 +1,7 @@
 # <ID> — <Name>
 
 **Status:** planned | in progress | done | abandoned
-**Plan reference:** PLAN.md §<n>
+**Plan reference:** docs/plans/plan-1.md §<n>
 **Factors:** F1 dynamic = on/off · F2 decomposition = on/off · F3 ranking = on/off (or "n/a — baseline")
 
 ## Hypothesis

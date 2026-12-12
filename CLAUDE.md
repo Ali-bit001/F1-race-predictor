@@ -1,10 +1,10 @@
 # PitLane — working rules
 
-Read `PLAN.md` first. It is the specification; implement one work package (WP) at a time, in order.
-Plan 1 (WP1–WP8) is done. The current work is `PLAN2.md` (work packages P0–P8); it inherits every
-rule below. In plan 2 the 2024–2026 test blocks have already been seen once: tune only on 2021–2023.
-Plan 2 (P0–P8) is done. The next work is `PLAN3.md` (work packages R0–R17): decisions on dev only;
-the only clean test is the fresh holdout (races run after the plan-3 freeze).
+Read `docs/plans/plan-1.md` first. It is the specification; implement one work package (WP) at a time,
+in order. Plan 1 (WP1–WP8) and plan 2 (`docs/plans/plan-2.md`, P0–P8) are done; each later plan inherits
+every rule below. In plan 2 the 2024–2026 test blocks have already been seen once: tune only on 2021–2023.
+Plan 3 (`docs/plans/plan-3.md`, R0–R17) is done and frozen in tag `plan3-freeze`: decisions on dev only,
+and the only clean test is the fresh holdout (races run after the plan-3 freeze, 2026 R21 onward).
 
 ## Be a skeptical research partner
 - Say plainly when an idea is weak, already done, or not feasible, and give the reason in one or two
@@ -16,7 +16,7 @@ the only clean test is the fresh holdout (races run after the plan-3 freeze).
 
 ## Agents
 `.claude/agents/` defines `pitlane-researcher`, `pitlane-coder`, `pitlane-tester` and `pitlane-skeptic`
-(researcher and skeptic on Opus 5.5; coder and tester on Sonnet 5.5). Roles and order are in `PLAN3.md` §10. The main session reviews their work and commits.
+(researcher and skeptic on Opus 5.5; coder and tester on Sonnet 5.5). Roles and order are in `docs/plans/plan-3.md` §10. The main session reviews their work and commits.
 
 ## Non-negotiables
 - **CPU only.** No neural networks, no LLM training, no GPU libraries. Stack: pandas, numpy, scipy,
@@ -25,7 +25,7 @@ the only clean test is the fresh holdout (races run after the plan-3 freeze).
   Never shuffle across time. The truncation test in `tests/` must pass before any result is recorded.
 - **The test block (2024–2026) is locked** until WP7. Tune only on the development block (2021–2023).
 - **Do not change the research design in code.** Splits, metrics, and the definitions of the three
-  factors live in `PLAN.md`. If one looks wrong, stop and raise it instead of working around it.
+  factors live in `docs/plans/plan-1.md`. If one looks wrong, stop and raise it instead of working around it.
 
 ## Where things go
 - `src/pitlane/` — reusable code (data, features, models, evaluation, explain). No experiment logic here.

@@ -1,7 +1,7 @@
 # M20 — Race-craft and pit crew (phase 1: persistence check only)
 
 **Status:** phase 1 done (persistence); phase 2 done (consistency alone, dev): no measurable difference on any metric
-**Plan reference:** PLAN3.md §4 M20, §6 R8
+**Plan reference:** docs/plans/plan-3.md §4 M20, §6 R8
 **Factors:** F1 dynamic = n/a · F2 decomposition = n/a · F3 ranking = n/a (no model in this phase)
 
 This card was written before any persistence number was computed. Data-structure facts looked at before

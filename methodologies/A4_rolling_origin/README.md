@@ -1,7 +1,7 @@
 # A4 — Rolling-origin evaluation
 
 **Status:** done (R3)
-**Plan reference:** PLAN3.md §4 "A4", §5, §6 R3
+**Plan reference:** docs/plans/plan-3.md §4 "A4", §5, §6 R3
 **Factors:** `latent_111` (dynamic, decomposition, ranking all on), `gbm_100` (dynamic only), and the qualifying-order heuristic (n/a — baseline)
 
 ## Hypothesis

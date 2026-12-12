@@ -1,7 +1,7 @@
 # M11 — Likelihood variants of the latent model (cell 111)
 
 **Status:** done, revised after the referee's review (R5; dev 2021-23 only; test blocks and fresh holdout not scored). Every result below is "dev only".
-**Plan reference:** PLAN3.md §4 (M11), §5 (attribution protocol), §6 (R5)
+**Plan reference:** docs/plans/plan-3.md §4 (M11), §5 (attribution protocol), §6 (R5)
 **Factors:** F1 dynamic = on · F2 decomposition = on · F3 ranking = on, with three changes to the Plackett-Luce likelihood, each alone
 
 ## Summary (read this first)

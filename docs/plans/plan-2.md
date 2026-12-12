@@ -1,6 +1,6 @@
 # PitLane — Research Plan 2: weekend information and race simulation
 
-Follows [`PLAN.md`](PLAN.md). Everything in plan 1 that is not changed here still applies: CPU only,
+Follows [`plan-1.md`](plan-1.md). Everything in plan 1 that is not changed here still applies: CPU only,
 no neural networks, explainable predictions, walk-forward evaluation, paired per-race statistics,
 no temporal leakage, and the working rules in `CLAUDE.md`.
 

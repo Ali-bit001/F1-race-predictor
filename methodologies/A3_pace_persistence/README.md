@@ -1,7 +1,7 @@
 # A3 — Race-pace persistence and the M09 gate
 
 **Status:** done (R4); gate FAILED
-**Plan reference:** PLAN3.md §3 (pace definitions, `rq`), §4 A3 and M09, §5, §6 R4
+**Plan reference:** docs/plans/plan-3.md §3 (pace definitions, `rq`), §4 A3 and M09, §5, §6 R4
 **Factors:** n/a — analysis (an oracle that uses race data on purpose, never a model; it is not a candidate for anything)
 
 ## Written before the run (2026-11-17; the claim that nothing below "Results" had been computed is NOT verifiable)

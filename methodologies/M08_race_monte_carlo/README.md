@@ -1,6 +1,6 @@
 # M08 — Race-level Monte Carlo simulator
 
-**Status:** run · **Plan reference:** PLAN2.md §4 · **Role:** full driver × position probabilities and structure test
+**Status:** run · **Plan reference:** docs/plans/plan-2.md §4 · **Role:** full driver × position probabilities and structure test
 **Factors:** builds on M06 cell `111` at H3 and M07
 
 ## Hypothesis

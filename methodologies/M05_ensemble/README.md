@@ -1,7 +1,7 @@
 # M05 — Ensemble of the latent model and LightGBM; monotone LightGBM
 
 **Status:** done (R10; dev 2021-23 only; the test blocks and the fresh holdout are not scored)
-**Plan reference:** PLAN3.md §4 (M05), §5 (attribution protocol, decision rules), §6 (R10), §8 (expected outcome)
+**Plan reference:** docs/plans/plan-3.md §4 (M05), §5 (attribution protocol, decision rules), §6 (R10), §8 (expected outcome)
 **Factors:** F1 dynamic = on · F2 decomposition = on for `latent_111`, off for `gbm_100` · F3 ranking = on for `latent_111`, off for `gbm_100`
 
 ## Expected gain and failure criterion (written before the first run)

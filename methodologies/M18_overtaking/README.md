@@ -1,7 +1,7 @@
 # M18 — Overtaking threshold (dead-band on the strength difference)
 
 **Status:** done (R7); dev 2021-23 only. The test blocks and the fresh holdout are not scored.
-**Plan reference:** PLAN3.md §4 (M18, with M17's grid-slot finding), §5, §6 (R7)
+**Plan reference:** docs/plans/plan-3.md §4 (M18, with M17's grid-slot finding), §5, §6 (R7)
 **Factors:** plan-2 simulator S3 on the `latent_111` weekend score (F1 dynamic on, F2 decomposition: the score itself is unchanged, the dead-band is a pre-processing step on it, F3 ranking on).
 
 ## Reading of the plan (written BEFORE the first run)

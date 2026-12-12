@@ -1,7 +1,7 @@
 # M10 — Upgrade signal (FIA "Car Presentation Submissions")
 
 **Status:** in progress. R9 part 1 (parser, data layer) done. R9 part 2 (the model rung) is BUILT but NOT RUN: it can only be judged on the fresh holdout, which has no race yet.
-**Plan reference:** PLAN3.md R9 and Amendment 3 items 1-3
+**Plan reference:** docs/plans/plan-3.md R9 and Amendment 3 items 1-3
 **Factors:** car (the signal is the number of components a team declares as updated at an event)
 
 ## Hypothesis (copied from PLAN3 Amendment 3 item 1; the amendment rules)

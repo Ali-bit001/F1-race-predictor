@@ -1,6 +1,6 @@
 # M03 — Latent strength model (proposed, Family L)
 
-**Status:** run (see results below) · **Plan reference:** PLAN.md section 4 · **Role:** Proposed model; primary 2x2x2 ablation
+**Status:** run (see results below) · **Plan reference:** docs/plans/plan-1.md section 4 · **Role:** Proposed model; primary 2x2x2 ablation
 **Factors:** all 8 cells
 
 ## Hypothesis
@@ -23,4 +23,4 @@ tuning grids in `results/tuning_<cell>.csv`. Cross-method comparison: `/results/
 See `results/REPORT.md` section for this method and the dated entries in `experiments/LOG.md`.
 
 ## Open questions / next tries
-See PLAN.md section 7 (extensions X1-X11).
+See docs/plans/plan-1.md section 7 (extensions X1-X11).

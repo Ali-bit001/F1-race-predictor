@@ -1,11 +1,11 @@
 ---
 name: pitlane-run
-description: How to implement, run and record an experiment in the PitLane F1 repo — where results go, how runs are named and logged, how a full study is launched detached, and how results are committed and pushed. Use whenever you add a methodology, run a plan (PLAN.md / PLAN2.md), or are asked to "run the train and test commands and exit".
+description: How to implement, run and record an experiment in the PitLane F1 repo — where results go, how runs are named and logged, how a full study is launched detached, and how results are committed and pushed. Use whenever you add a methodology, run a plan (docs/plans/plan-1.md / docs/plans/plan-2.md), or are asked to "run the train and test commands and exit".
 ---
 
 # PitLane: run and record an experiment
 
-The study is a sequence of plans (`PLAN.md`, `PLAN2.md`, ...). The plan is the specification: implement it as written,
+The study is a sequence of plans (`docs/plans/plan-1.md`, `docs/plans/plan-2.md`, ...). The plan is the specification: implement it as written,
 and if the data or the world forces a change, **write the change into the plan first** (an "amendment"), then code it.
 Rules that never bend are in `CLAUDE.md` (CPU only, no leakage, test blocks locked, honest reporting).
 

@@ -1,6 +1,6 @@
-# PitLane — Research Plan
+# PitLane — Research Plan 1: car, driver and circuit strength
 
-Source proposal: [`docs/proposal/PitLane_RedBull_Custom_Car_slim.pptx`](docs/proposal/PitLane_RedBull_Custom_Car_slim.pptx)
+Source proposal: [`docs/proposal/PitLane_RedBull_Custom_Car_slim.pptx`](../proposal/PitLane_RedBull_Custom_Car_slim.pptx)
 
 Roles: this plan is the specification. The coding model implements it one work package at a time and
 records what happened in `experiments/LOG.md`. Changes to the research design (splits, metrics, the

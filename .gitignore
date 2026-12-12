@@ -24,6 +24,9 @@ Thumbs.db
 # Local Claude settings
 .claude/settings.local.json
 
+# Command Code session metadata
+.commandcode/
+
 # run logs
 logs/
 results/_stage/

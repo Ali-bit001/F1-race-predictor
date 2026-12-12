@@ -1,7 +1,7 @@
 # M17 — Metric-matched decoding
 
 **Status:** done, revised after tester and referee review (dev 2021-23 only; test blocks and fresh holdout not scored)
-**Plan reference:** PLAN3.md §4 (M17), §5 (attribution protocol), §6 (R2)
+**Plan reference:** docs/plans/plan-3.md §4 (M17), §5 (attribution protocol), §6 (R2)
 **Factors:** F1 dynamic = n/a · F2 decomposition = n/a · F3 ranking = decoding of the plan-2 S3 simulator output
 
 ## Hypothesis

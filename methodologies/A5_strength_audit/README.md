@@ -1,7 +1,7 @@
 # A5 — Strength audit
 
 **Status:** done (R1), revised after a referee review (every number below is from the re-run of 2026-11-16, run folders `20261116-2010_*`)
-**Plan reference:** PLAN3.md §4 "A5", §6 row R1
+**Plan reference:** docs/plans/plan-3.md §4 "A5", §6 row R1
 **Factors:** n/a — audit of the frozen M03 cell `110` (dynamic on, decomposed on, Gaussian) and the history-only H0 cell `110`
 
 ## Hypothesis
@@ -217,7 +217,7 @@ is higher than the roughly 0.05 of established multi-team drivers, which says th
 - Win log-loss prefers the old penalty; Spearman is flat. Display and prediction pull in opposite directions on `lam_a`.
 
 ## Open questions / consequences for plan 3
-(PLAN3.md not edited here.)
+(docs/plans/plan-3.md not edited here.)
 - **Driver-car separation, per model.** `quali_in` `a` is a gain beyond the grid slot (the car and the qualifying performance are in the grid term), tau about 0.02-0.03, and is hardly
   resolved; `h0` `a` is overall skill (tau 0.063), separated from the car only through teammates and team changes. Any attribution of "driver versus car" has to be stated per model.
 - **`lam_a` as an attribution component** (PLAN3 §5), tested there against the as-frozen penalty on prediction, not adopted from this audit. The noise-corrected EB value (about 590-985 for `quali_in`,

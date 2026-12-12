@@ -2,7 +2,7 @@
 
 **Status:** done (R11 part 1, dev only; revised before its first commit). Part 1 is a null on dev, as pre-stated. Parts 2 and 3 (trait x circuit, learned car x circuit factors) were planned for later commits but were then **cut** under the PLAN3 §6 cut order (main-session decision 2026-11-18, commit f4903fd, LOG.md); they are not tested. M15 (rookie prior) is cut (Amendment 3 item 4).
 **Budget:** 12 distinct configurations of 30 (6 declared + 6 post-hoc lam_e values); about 4 tuning sweeps were seen (declared sweep twice, post-hoc sweep twice: 1828 superseded by the look-ahead fix, 1854); the post-hoc form and lam_b = 32 were fixed after the declared result and are not counted as tuned.
-**Plan reference:** PLAN3.md section 4 M14, Amendment 3 item 4, section 5
+**Plan reference:** docs/plans/plan-3.md section 4 M14, Amendment 3 item 4, section 5
 **Factors:** latent_111 (F1 on, F2 on, F3 on) plus a supplier term in car strength. No gbm variant: the plan's term is in car strength, which LightGBM does not have.
 
 ## Hypothesis (pre-stated in `prestatement.md`, written before any tuning or final run)
