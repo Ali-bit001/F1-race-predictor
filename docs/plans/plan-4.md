@@ -5,8 +5,10 @@ changed here still applies: CPU only, no neural networks, walk-forward evaluatio
 paired per-race statistics, dev-only tuning, append-only results, the working rules in `CLAUDE.md` and
 the run protocol in `.claude/skills/pitlane-run/SKILL.md`.
 
-**Status: E0, E1 and E3 done (dev, post-hoc, no decision weight). E2 decided. E4 and E5 not run:
-they need ingestion, and `data/` is empty. E6 verified. No lever has beaten grid order.**
+**Status: CLOSED WITH CONDITIONS (see `results/plan4/PLAN4_FINAL_AUDIT.md`).** E0, E1, E3 (dev,
+post-hoc) and E4, E4b, A7 (dev, diagnostic) are done; E2 is a recorded decision; E6 is partially verified;
+**E5 was not run — its only specification is the one-line row in §3, which is under-specified.** Outstanding:
+pre-register `T4` before the first fresh race; finish the 2014–2022 lap ingest; write the pits dedupe rule.
 
 ---
 
