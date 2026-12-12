@@ -195,9 +195,11 @@ than E4, but no stored experiment had isolated it, so it stayed a second rung.
 | E3 | matrix recalibration to realised grid-slot mass | **parity at best**: +1.06 [−1.79, +3.83] vs grid on 2022–23; RPS −0.0028 [−0.0042, −0.0014] | `methodologies/E3_matrix_calib` |
 | D0 | error diagnosis | retirements 26.9% of error; ≥4-place errors 70.5% of MAE; winner flips (63.6% dev vs 45.6% third look); compression bias systematic | `results/plan4/error_*` |
 | E4b | dispersion / band / lineage calibration | **FAIL** (champion retained). A = 0.0 by proof; B negative everywhere; C best +0.60 pts [−1.50, +2.81] with worse MAE/ρ; finishers-only fit 0.1435 < 0.1512, so the signal was retirement contamination | `methodologies/E4b_dispersion`, `results/plan4/E4B_REPORT.md` |
+| E4 | retirement hazard + classification-aware ordering | **FAIL**. Label audit found 2.52% of entries classified-but-retired. Restricted hazard refit AUC 0.506/0.519 vs M07 0.551/0.558. Decoders: C1 exact −0.08 pts and retiree MAE −0.034; C2 L2 exact −0.46; C0's grid never reordered (needs λ > 6.7). No favourable interval anywhere | `methodologies/E4_retirement`, `results/plan4/E4_REPORT.md` |
 | E6 | 2027 prerequisites | verified with two corrections (Jolpica 2027 empty; 2027 missing from ingest config/loader; Q/P session speed fields not fetched) | §6 |
 
 **Closed families (do not re-run):** monotone score transforms of any kind (proved zero), band offsets
-(negative), lineaged offsets fitted on all rows (contamination), grid blending (twice null), metric-matched
-decoding on the unrecalibrated matrix (null), dead-band (proof). The open one is the retirement channel
-(E4), which changes *which* entries are ranked, and it must avoid the contamination E4b demonstrated.
+(negative), lineage offsets fitted on all rows (contamination), grid blending (twice null), metric-matched
+decoding on the unrecalibrated matrix (null), dead-band (proof), retirement-aware reordering of the order
+(neutral to worse, and it costs retiree accuracy). What remains open is not a decoder or a calibration:
+it is new information, and the only confirmatory test is the fresh holdout at n ≥ 40.
