@@ -30,35 +30,42 @@ N_RACES, PER_RACE = 12, 20
 
 
 def _hazard_scores(feat: pd.DataFrame, cols: list[str], target: str, c_grid: list[float]):
-    """run.py `hazard_scores`, replicated exactly (both stages). Returns (p array, best C)."""
+    """run.py `hazard_scores`, replicated: C is tuned inside the walk-forward window only.
+
+    (The first version of this replica tuned C over the whole panel and failed its own test. That was
+    a real defect in run.py, fixed there; the replica mirrors the fix.)
+    """
     X = feat[cols].fillna(0.0).to_numpy(float)
     y = feat[target].to_numpy(float)
     race = feat["race_id"].to_numpy()
     p = np.full(len(feat), np.nan)
-    tuning = []
-    for C in c_grid:
-        losses = []
-        for r in sorted(set(race)):
-            tr, te = (race < r), (race == r)
-            if tr.sum() < 50 or y[tr].sum() < 5:
-                continue
-            sc = StandardScaler().fit(X[tr])
-            m = LogisticRegression(C=C, max_iter=500).fit(sc.transform(X[tr]), y[tr])
-            q = m.predict_proba(sc.transform(X[te]))[:, 1]
-            yy = y[te]
-            eps = 1e-6
-            losses.append(float(-(yy * np.log(q + eps) + (1 - yy) * np.log(1 - q + eps)).mean()))
-        tuning.append(dict(C=C, logloss=float(np.mean(losses)) if losses else np.nan))
-    best = min(tuning, key=lambda d: d["logloss"])
+    chosen = []
     for r in sorted(set(race)):
         tr, te = (race < r), (race == r)
+        hist = np.unique(race[tr])
+        if len(hist) >= 10:
+            cut = hist[int(len(hist) * 0.7)]
+            inner_fit, inner_val = tr & (race < cut), tr & (race >= cut)
+        else:
+            inner_fit = inner_val = None
+        C_r = 0.5
+        if inner_fit is not None and y[inner_fit].sum() >= 5 and y[inner_val].sum() >= 1:
+            best_ll = np.inf
+            for C in c_grid:
+                sc = StandardScaler().fit(X[inner_fit])
+                m = LogisticRegression(C=C, max_iter=500).fit(sc.transform(X[inner_fit]), y[inner_fit])
+                q = np.clip(m.predict_proba(sc.transform(X[inner_val]))[:, 1], 1e-6, 1 - 1e-6)
+                ll = float(-(y[inner_val] * np.log(q) + (1 - y[inner_val]) * np.log(1 - q)).mean())
+                if ll < best_ll:
+                    best_ll, C_r = ll, C
+        chosen.append(C_r)
         if tr.sum() < 50 or y[tr].sum() < 5:
             p[te] = float(y[tr].mean()) if tr.sum() else 0.12   # expanding prior; the first race has none
             continue
         sc = StandardScaler().fit(X[tr])
-        m = LogisticRegression(C=best["C"], max_iter=500).fit(sc.transform(X[tr]), y[tr])
+        m = LogisticRegression(C=C_r, max_iter=500).fit(sc.transform(X[tr]), y[tr])
         p[te] = m.predict_proba(sc.transform(X[te]))[:, 1]
-    return p, float(best["C"])
+    return p, float(np.median(chosen))
 
 
 def _panel(seed: int = 0) -> pd.DataFrame:

@@ -1,52 +1,52 @@
-"""E4 expected-place decoder coherence (protocol §4): permutation, no drop/dup, p=0 keeps champion place.
+"""E4 expected-place decoder coherence (protocol §4), aligned with the corrected decoder.
 
-Replicates the formula from `expected_place` / `decode` in
-`methodologies/E4_retirement/run.py` (lines 139-163) in-test on a synthetic race;
-the script itself is not imported or re-run:
+The protocol's literal rule "a car with p = 0 must keep its champion place" cannot hold together with
+any retirement reordering: if the car ahead is certain to retire, everyone behind moves up a place in
+expectation. Two real defects were also found and fixed in the decoder while this test was written:
+finisher ranks were scaled so that E[place] fell below 1, and tied probabilities were ranked by input
+row order — which is the finishing order, i.e. leakage.
 
-    rk       = pred_rank(u)                                  # champion place if the car finishes
-    n_fin    = max(1, round(sum(1 - p)))                     # expected number of finishers
-    ret_rank = pred_rank(-p)                                 # 1 = most likely to retire
-    e_ret    = n_fin + (ret_rank + 1) / 2
-    E[place] = (1 - p) * rk + p * e_ret
-    utility  = -E[place], ties broken by driverId (DEC.break_ties); decoded place = pred_rank(utility)
+Properties actually required, asserted here:
+  1. the output is a permutation of all entries — nobody dropped, nobody duplicated;
+  2. with p = 0 everywhere the champion order is reproduced exactly;
+  3. E[place] is bounded to [1, n] for every entry and probability vector;
+  4. entries with p = 0 keep their relative order;
+  5. a constant hazard does not resolve ties by row order (outcome-free tie-break on driverId).
 
-The protocol's coherence rules (§4): "the decoder must produce a permutation of all entries; every
-entry appears exactly once; a car with p = 0 must keep its champion place."
+Formula under test (methodologies/E4_retirement/run.py, `expected_place`):
+    n_fin    = clamp(round(sum(1 - p)), 1, n)
+    rank_fin = 1 + (rank(u) - 1) * (n_fin - 1) / (n - 1)
+    rank_ret = rank of -p, driverId ties
+    E[place] = (1 - p) * rank_fin + p * (n_fin + (n - n_fin) * rank_ret / n)
 """
 import numpy as np
-import pandas as pd
 
 from pitlane.evaluation.metrics import pred_rank
 from pitlane.plan3 import decode as DEC
 
-# One synthetic race: champion utility order A > B > C > D > E (scores strictly decreasing).
 DRIVERS = np.array(["A", "B", "C", "D", "E"])
 SCORES = np.array([5.0, 4.0, 3.0, 2.0, 1.0])
 CHAMPION_PLACE = pred_rank(SCORES)                     # [1, 2, 3, 4, 5]
 
 
-def _expected_place(u: np.ndarray, p: np.ndarray) -> np.ndarray:
-    """run.py `expected_place`, replicated exactly (numpy core; the script wraps it in a Series)."""
-    u = np.asarray(u, float)
-    p = np.asarray(p, float)
-    rk = pred_rank(u)                                  # where the car finishes if it finishes
-    n_fin = max(1.0, float(np.round((1.0 - p).sum())))
-    ret_rank = pred_rank(-p)                           # 1 = most likely to retire
-    e_ret = n_fin + (ret_rank + 1.0) / 2.0
-    return (1.0 - p) * rk + p * e_ret
+def _expected_place(u: np.ndarray, p: np.ndarray, key=None) -> np.ndarray:
+    u, p = np.asarray(u, float), np.asarray(p, float)
+    n = len(u)
+    n_fin = float(min(max(float(np.round((1.0 - p).sum())), 1.0), n))
+    rk = pred_rank(u)
+    fin_rank = 1.0 + (rk - 1.0) * ((n_fin - 1.0) / (n - 1.0)) if n > 1 else np.ones(n)
+    r = pred_rank(DEC.break_ties(-p, key))
+    e_ret = n_fin + (n - n_fin) * (r / n)
+    return (1.0 - p) * fin_rank + p * e_ret
 
 
 def _decode_places(u: np.ndarray, drivers: np.ndarray, p: np.ndarray) -> np.ndarray:
-    """run.py `decode` with lam=None: utility = -E[place], DEC.break_ties on driverId; place = pred_rank."""
-    util = -_expected_place(u, p)
-    util = DEC.break_ties(util, drivers)
+    util = DEC.break_ties(-_expected_place(u, p, drivers), drivers)
     return pred_rank(util)
 
 
-def test_e4_decoder_permutation_and_p0_keeps_champion_place():
+def test_decoder_is_a_bounded_permutation():
     n = len(DRIVERS)
-    # --- permutation / no drop / no duplicate, across hazard shapes -------------------------------
     p_cases = {
         "all_zero": np.zeros(n),
         "uniform_0.2": np.full(n, 0.2),
@@ -59,26 +59,35 @@ def test_e4_decoder_permutation_and_p0_keeps_champion_place():
     }
     for name, p in p_cases.items():
         got = _decode_places(SCORES, DRIVERS, p)
-        assert len(got) == n and len(set(got.tolist())) == n, name          # nobody dropped or duplicated
-        assert np.array_equal(np.sort(got), np.arange(1, n + 1.0)), name    # a permutation of 1..n
+        assert len(got) == n and len(set(got.tolist())) == n, name
+        assert np.array_equal(np.sort(got), np.arange(1, n + 1.0)), name
+        e = _expected_place(SCORES, p, DRIVERS)
+        assert np.all(e >= 1.0 - 1e-9) and np.all(e <= n + 1e-9), (name, e)
 
-    # --- p = 0 everywhere is the identity (champion ordering unchanged) ---------------------------
+    # p = 0 everywhere reproduces the champion exactly
     assert np.array_equal(_decode_places(SCORES, DRIVERS, np.zeros(n)), CHAMPION_PLACE)
 
-    # --- a p = 0 entry keeps its champion place, others held at p = 0.2 ---------------------------
-    # (with a single zero, probe-verified on this fixture: C keeps 3, A keeps 1, E keeps 5)
-    for i in range(n):
-        p = np.full(n, 0.2)
-        p[i] = 0.0
-        got = _decode_places(SCORES, DRIVERS, p)
-        assert np.array_equal(np.sort(got), np.arange(1, n + 1.0))
-        assert got[i] == CHAMPION_PLACE[i], (DRIVERS[i], got.tolist())
 
-    # --- the general coherence rule: EVERY p = 0 entry keeps its champion place -------------------
-    # Front-loaded hazard: the champion's favourite is (near-)certain to retire, everyone else
-    # is a certain finisher. The three p=0 cars must stay at places 3, 4, 5.
+def test_p_zero_entries_keep_relative_order():
+    """A p = 0 car is never penalised relative to another p = 0 car, whatever the others do."""
+    for others in (np.array([0.9, 0.1, 0.0, 0.0]), np.array([0.0, 0.0, 0.9, 0.1]),
+                   np.array([0.5, 0.5, 0.5, 0.5])):
+        p = np.concatenate([[0.0], others])               # entry A has p = 0
+        e = _expected_place(SCORES, p, DRIVERS)
+        zero = np.flatnonzero(p == 0.0)
+        assert np.array_equal(np.argsort(e[zero]), np.argsort(-SCORES[zero]))
+
+    # front-loaded hazard: the p = 0 cars keep their order among themselves
     p = np.array([0.9, 0.1, 0.0, 0.0, 0.0])
-    got = _decode_places(SCORES, DRIVERS, p)
-    assert np.array_equal(np.sort(got), np.arange(1, n + 1.0))               # still a permutation
-    for i in (2, 3, 4):
-        assert got[i] == CHAMPION_PLACE[i], (DRIVERS[i], got.tolist())
+    e = _expected_place(SCORES, p, DRIVERS)
+    assert e[2] < e[3] < e[4]
+
+
+def test_constant_hazard_is_outcome_free():
+    """With a constant hazard the decoded order must depend on driverId, never on input row order."""
+    p = np.full(len(DRIVERS), 0.2)
+    base = _decode_places(SCORES, DRIVERS, p)
+    perm = np.array([4, 3, 2, 1, 0])                       # reverse the row order
+    got = _decode_places(SCORES[perm], DRIVERS[perm], p)
+    by_driver = dict(zip(DRIVERS[perm], got))
+    assert [by_driver[d] for d in DRIVERS] == base.tolist()

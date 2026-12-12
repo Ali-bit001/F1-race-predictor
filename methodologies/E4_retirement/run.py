@@ -93,37 +93,45 @@ def gains(ref: pd.DataFrame, cands: dict[str, pd.DataFrame]) -> pd.DataFrame:
     return pd.concat(out, ignore_index=True)
 
 
-def hazard_scores(feat: pd.DataFrame, cols: list[str], target: str, c_grid: list[float]) -> tuple[pd.Series, float, list[dict]]:
-    """Walk-forward logistic: for each dev race, fit on strictly earlier races."""
+def hazard_scores(feat: pd.DataFrame, cols: list[str], target: str, c_grid: list[float]) -> tuple[pd.Series, list[dict], list[float]]:
+    """Walk-forward logistic: for each scored race, fit on strictly earlier races.
+
+    C is tuned inside the walk-forward window — an inner chronological split of the *history* only —
+    so the penalty for race r never sees race r or later. (The first version tuned C over the whole dev
+    block; the tester's causality test caught that as leakage.)
+    """
     X = feat[cols].fillna(0.0).to_numpy(float)
     y = feat[target].to_numpy(float)
     race = feat["race_id"].to_numpy()
     p = np.full(len(feat), np.nan)
-    tuning = []
-    for C in c_grid:
-        scores, losses = [], []
-        for r in sorted(set(race)):
-            tr, te = (race < r), (race == r)
-            if tr.sum() < 50 or y[tr].sum() < 5:
-                continue
-            sc = StandardScaler().fit(X[tr])
-            m = LogisticRegression(C=C, max_iter=500).fit(sc.transform(X[tr]), y[tr])
-            q = m.predict_proba(sc.transform(X[te]))[:, 1]
-            yy = y[te]
-            eps = 1e-6
-            losses.append(float(-(yy * np.log(q + eps) + (1 - yy) * np.log(1 - q + eps)).mean()))
-            scores.append((te, q))
-        tuning.append(dict(C=C, logloss=float(np.mean(losses)) if losses else np.nan))
-    best = min(tuning, key=lambda d: d["logloss"])
+    tuning, chosen = [], []
     for r in sorted(set(race)):
         tr, te = (race < r), (race == r)
+        hist = np.unique(race[tr])
+        if len(hist) >= 10:
+            cut = hist[int(len(hist) * 0.7)]
+            inner_fit, inner_val = tr & (race < cut), tr & (race >= cut)
+        else:
+            inner_fit = inner_val = None
+        C_r = 0.5
+        if inner_fit is not None and y[inner_fit].sum() >= 5 and y[inner_val].sum() >= 1:
+            best_ll = np.inf
+            for C in c_grid:
+                sc = StandardScaler().fit(X[inner_fit])
+                m = LogisticRegression(C=C, max_iter=500).fit(sc.transform(X[inner_fit]), y[inner_fit])
+                q = np.clip(m.predict_proba(sc.transform(X[inner_val]))[:, 1], 1e-6, 1 - 1e-6)
+                ll = float(-(y[inner_val] * np.log(q) + (1 - y[inner_val]) * np.log(1 - q)).mean())
+                if ll < best_ll:
+                    best_ll, C_r = ll, C
+        chosen.append(C_r)
         if tr.sum() < 50 or y[tr].sum() < 5:
             p[te] = float(y[tr].mean()) if tr.sum() else 0.12   # expanding prior; the first race has none
             continue
         sc = StandardScaler().fit(X[tr])
-        m = LogisticRegression(C=best["C"], max_iter=500).fit(sc.transform(X[tr]), y[tr])
+        m = LogisticRegression(C=C_r, max_iter=500).fit(sc.transform(X[tr]), y[tr])
         p[te] = m.predict_proba(sc.transform(X[te]))[:, 1]
-    return pd.Series(p, index=feat.index), float(best["C"]), tuning
+    tuning.append(dict(C_values=sorted(set(chosen)), median_C=float(np.median(chosen)), n_races=len(chosen)))
+    return pd.Series(p, index=feat.index), tuning, chosen
 
 
 def hazard_report(y: np.ndarray, p: np.ndarray) -> dict:
@@ -135,22 +143,22 @@ def hazard_report(y: np.ndarray, p: np.ndarray) -> dict:
                 calibration=cal.reset_index().to_dict("records"))
 
 
-def expected_place(u: pd.Series, p: pd.Series) -> pd.Series:
-    """E[place] = (1-p) E[place|fin] + p E[place|ret], both bounded to [1, n].
+def expected_place(u: pd.Series, p: pd.Series, key=None) -> pd.Series:
+    """E[place] = (1-p) E[place|fin] + p E[place|ret], bounded to [1, n].
 
-    Finisher slots are the n_fin slots the race is expected to fill; a finisher's place is its rank
-    scaled into them, so a car predicted 3rd but likely to retire does not consume slot 3. Retirees are
-    ranked by p inside the remaining slots. With p = 0 the map is a monotone rescaling of the rank, so
-    the champion order is preserved exactly.
+    Finisher ranks are mapped onto the n_fin slots the race is expected to fill (a car predicted 3rd
+    but likely to retire does not consume slot 3); retirees are ranked by p inside the remaining slots.
+    `key` (driverId) breaks ties in p, so a constant hazard never falls back to input row order — the
+    row order is the finishing order and using it would leak the outcome.
     """
     u = np.asarray(u, float)
     p = np.asarray(p, float)
     n = len(u)
-    n_fin = float(np.round((1.0 - p).sum()))
-    n_fin = float(min(max(n_fin, 1.0), n))
-    fin_rank = pred_rank(u) * (n_fin / n)              # 1..n -> 1..n_fin, monotone
-    r = pred_rank(-p)                                  # 1 = most likely to retire
-    e_ret = n_fin + (r / n) * (n - n_fin)              # retiree slots, n_fin..n
+    n_fin = float(min(max(float(np.round((1.0 - p).sum())), 1.0), n))
+    rk = pred_rank(u)
+    fin_rank = 1.0 + (rk - 1.0) * ((n_fin - 1.0) / (n - 1.0)) if n > 1 else np.ones(n)   # 1..n_fin
+    r = pred_rank(DEC.break_ties(-p, key))                                             # 1 = likeliest to retire
+    e_ret = n_fin + (n - n_fin) * (r / n)                                              # n_fin..n
     return pd.Series((1.0 - p) * fin_rank + p * e_ret, index=pd.RangeIndex(n))
 
 
@@ -163,7 +171,8 @@ def decode(preds: pd.DataFrame, p: pd.Series, lam: float | None = None) -> pd.Da
         if lam is not None:
             util = -(pred_rank(gg["score"].to_numpy(float)) + lam * pp)
         else:
-            util = -expected_place(gg["score"], pd.Series(pp, index=pd.RangeIndex(len(gg)))).to_numpy()
+            util = -expected_place(gg["score"], pd.Series(pp, index=pd.RangeIndex(len(gg))),
+                                   key=gg["driverId"].to_numpy()).to_numpy()
         gg["score"] = DEC.break_ties(util, gg["driverId"].to_numpy())
         out.append(gg)
     return pd.concat(out, ignore_index=True)
@@ -221,13 +230,14 @@ def main(argv=None) -> int:
     key = list(zip(champ["race_id"], champ["driverId"]))
     probs["H_A_stored"] = pd.Series([m07i.loc[k, "p_dnf"] for k in key], index=champ.index)
     for label in ("L1", "L2"):
-        p, C, tuning = hazard_scores(f, cols, label, cfg["hazard"]["c_grid"])
+        p, tuning, chosen = hazard_scores(f, cols, label, cfg["hazard"]["c_grid"])
         probs[f"H_B_{label}"] = pd.Series(p.to_numpy(), index=champ.index)
         yy = f[label].to_numpy(float)
-        report["hazard"][f"H_B_{label}"] = dict(C=C, **hazard_report(yy, p.to_numpy()))
+        report["hazard"][f"H_B_{label}"] = dict(tuning=tuning, **hazard_report(yy, p.to_numpy()))
         report["hazard"][f"H_A_stored_{label}"] = hazard_report(yy, probs["H_A_stored"].to_numpy(float))
         log(f"  hazard {label}: AUC B={report['hazard'][f'H_B_{label}']['auc']:.3f} "
-            f"A={report['hazard'][f'H_A_stored_{label}']['auc']:.3f} (C={C})")
+            f"A={report['hazard'][f'H_A_stored_{label}']['auc']:.3f} "
+            f"(C median {tuning[0]['median_C']:.2f} of {tuning[0]['C_values']})")
 
     # ---------------- Phase C: decoders
     cands: dict[str, pd.DataFrame] = {}
