@@ -100,12 +100,22 @@ Retain `final`. Close the retirement channel for **order** accuracy. It remains 
 
 ## 9. Review record
 
-**Tester** — added `tests/test_e4_decoder.py` and `tests/test_e4_hazard_causality.py`. Its first run
-found two real defects: the decoder's slot arithmetic, and C being tuned across the whole dev block
-(leakage). Both fixed; the decoder test was rewritten to the coherent properties (permutation, bounds,
-`p ≡ 0` identity, relative order among `p = 0`, outcome-free ties) because the original wording — "a car
-with p = 0 keeps its champion place" — is incompatible with any retirement reordering. All four tests
-pass.
+**Tester** — added `tests/test_e4_decoder.py` and `tests/test_e4_hazard_causality.py` (4 tests, passing at
+HEAD) and re-derived every E4 number independently: champion 0.151156 / 3.2358 / 0.6632, and both the
+`0524` candidates and the superseded `0510` reproduce bit-exactly under their respective code generations.
+
+Three findings, adjudicated here:
+
+1. **The protocol's "p = 0 keeps its champion place" bullet is retracted.** It is incompatible with any
+   retirement reordering: with `p = [0.9, 0.1, 0, 0, 0]` a zero-risk car behind a likely retiree moves up a
+   place by construction. The **formula governs**; the test asserts the coherent properties (permutation,
+   bounds, `p ≡ 0` identity, relative order among `p = 0` cars, outcome-free ties). No shipped number is
+   affected — no stored probability is 0 (minima 0.018–0.031).
+2. **The hazard tuning leak was real in the superseded code and is fixed.** On the stored dev panel it did
+   not bite (r = 170: best C unchanged under truncation and scrambling), but the synthetic probe moved
+   `p` by up to 0.124, which is why the causal fix was required rather than excused.
+3. **`0510`'s `predictions.parquet` held metric tables, not predictions.** Fixed in `0518`/`0524`; `0509`
+   is an empty folder from a crashed attempt. Both are recorded, not hidden.
 
 **Skeptic** — confirmed every stored number and the FAIL verdict; found the decoder defect, the dropped
 finisher metrics, the `predictions.parquet` contract breach, and the floating-point "exclusion" now

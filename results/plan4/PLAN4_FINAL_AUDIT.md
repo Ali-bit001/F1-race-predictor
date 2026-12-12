@@ -108,6 +108,17 @@ is reported as *untested*, not as a null, because the pre-registered λ grid cou
 number. No leaderboard rows were added for the post-hoc diagnostics (E0/E1/E3/E4b/E4/A7); that is a
 deliberate deviation from `CLAUDE.md` and is stated here rather than backfilled.
 
+**Suite state — material, found late.** The tester's post-closure run at HEAD, **with `data/` populated**,
+reports **161 failed / 1,166 passed / 224 skipped / 66 errors** (24 min, contended with the ingestion
+chain). Its item-level diff against a baseline taken before the E4 tests existed is **0 new failures and
+0 new errors** — the delta is exactly the 4 E4 tests passing — so nothing here is attributable to Plan 4
+work. But the absolute figure is far worse than the 21 failures / 25 errors recorded earlier, when `data/`
+was empty: most of the red is data-dependent (M19 65 failures, `score_rev1` 17F+6E, M14 14F, `final_rev1`
+11F, m09 10F, m16 8F), and the earlier "25 M19 empty-data *errors*" now appears as 65 M19 *failures*.
+Whether some of those are transient because ingestion was rewriting `data/` during the run is
+**unverified** (not re-run with the chain quiet). This audit does not re-run the suite and does not fix
+it; it records that the suite is not green and that a triage is owed before the next phase.
+
 **Reports vs outputs.** Spot-checked and consistent: E4 (`champion` 0.1512 / 3.2358 / 0.6632; hazard AUC
 0.506 / 0.519); E4b (`rung_a` all 0.0; C λ=5 exact 0.1572, MAE 3.3395, drop-one +0.006); A7
 (`sse_share_back` 0.754, persistence 0.89 / 0.68 / 0.75). No contradiction found.
@@ -132,6 +143,9 @@ scored, or the plan-3/4 exact-rate question loses its confirmatory test.
    list (Jolpica empty as of 2026-12-12).
 6. **Artifact conventions** — A7 `metrics.json`; empty `0509` run directory; leaderboard rows for post-hoc
    diagnostics deliberately omitted (recorded here).
+7. **Suite is not green and the size is newly known** — 161 failed / 66 errors at HEAD with `data/`
+   populated, none attributable to Plan 4 (item-level delta 0), but most are data-dependent and untriaged.
+   Not verified whether ingestion concurrency contributes. Owed before the next phase (§4).
 
 ## 7. Deferred research (do not implement in Plan 4)
 
@@ -164,6 +178,9 @@ Conditions for closure:
 2. **Finish the 2014–2022 lap ingest** and rebuild tables (§2).
 3. **Write the pits dedupe rule** before any model consumes pits (§6.3).
 4. **Write or formally drop E5's protocol** — do not run it on the current one-liner (§3).
+5. **Triage the red suite** — 161 failures / 66 errors at HEAD with data present (§4). None is a Plan-4
+   regression, but the next phase cannot claim reproducibility until the data-dependent families are
+   triaged and the transient-vs-permanent question is settled with ingestion quiet.
 
 With those met, the next research phase starts from verified evidence: a documented null on five
 mechanisms, a measured map of the error, one deferred hypothesis with a written protocol, and a holdout
