@@ -133,3 +133,54 @@ Speed-trap and sector fields are already ingested for **Race** sessions only (fi
 **Reading:** no work package produced an exact-rate gain over grid order. The prior for T4 at holdout
 n ≥ 40 should be "grid order remains the best pre-race exact-hit predictor". E1 and E3 combined stored
 predictions and matrices *after* the fact; they cannot become findings under §2.
+
+## 7. D0 diagnosis (read-only, from stored predictions; the gate for E4)
+
+Four analyses in `results/plan4/` (`error_driver`, `error_team`, `error_circuit`, `error_prediction`).
+Dev = 66 races, `final`, outcome-free ranking. All recompute the stored metrics at max diff 0.0.
+
+**Where the error is.** Retirements are 12.0% of entries but **26.9% of total absolute error** (mean
+|error| 7.27 places against 2.69 for finishers). Errors of ≥4 places carry **70.5%** of MAE. The problem
+is not a few catastrophic races: ~23% of all pairs are inverted (42.9 adjacent swaps per race, against
+grid's 49.2), i.e. many small errors plus a heavy tail.
+
+**By share of absolute error** the order is: back-of-field finishers 36.8%, mid-field finishers 29.2%,
+retirements 26.9%, front band 7.1%. **By per-entry size** it is retirements 7.27, back field ~3, front ~1.
+
+**Headroom.** Giving the model perfect retirement *positions* — a ceiling, not classification — would take
+`final` from exact 0.1512 to **0.3108**, MAE 3.236 → 1.948, ρ 0.663 → 0.857 on dev (0.1414 → 0.2937 on
+the third look). The same construction on `latent_111` reproduces the stored 28% oracle (0.268), so the
+method is sound.
+
+**Other findings that matter more than expected.**
+- *Winner prediction flips.* `final` wins 42/66 = 63.6% on dev against grid's 54.5%, but 31/68 = 45.6% on
+  the third look against grid's 60.3%. The champion's strongest-looking claim does not replicate.
+- *Compression bias is systematic.* Front teams are over-rated (red_bull −1.96, mercedes −1.83,
+  ferrari −1.37 places/row pooled), back teams under-rated (haas +1.81, williams +1.71, sauber +1.26),
+  in every season; 10 of 61 lineage-seasons survive Holm.
+- *Teammate ordering is not better than grid:* 0.701 vs 0.693, McNemar p = 0.22.
+- *No circuit-type effect:* all 18 type contrasts include 0. Monaco is the only repeated loss (n = 3+3).
+  One degenerate race, Spa 2021 R12 (1 lap), is 19.6% of dev's negative exact differences; excluding it,
+  the dev exact difference is −0.13 pts.
+- *DNF hazard:* AUC 0.550 dev, 0.607 (2024–25), 0.726 (2026); calibration ragged (dev top decile predicts
+  0.212, observed 0.145), so the mechanism is learnable but the probabilities are not usable as they stand.
+
+### Gate decision (taken after seeing D0 — recorded, not hidden)
+
+The research plan's gate required E4 to address **the largest single error source**. By share of
+absolute error it does not: back-of-field finisher ordering is larger (36.8% vs 26.9%). The gate as
+written therefore **fails for E4**, and that is stated rather than reinterpreted silently.
+
+E4 is nevertheless kept, on a criterion now stated explicitly: **largest recoverable error with an
+identified signal.** Back-of-field ordering has no identified signal in this data (that is why it has
+survived every lever tried); retirements have a measured hazard that is 0.607–0.726 AUC outside dev.
+Choosing this criterion after seeing D0 is a selection decision and is recorded as one.
+
+**Consequence for expectations.** The +15.96-point bound credits perfect retirement *positions*. A
+classifier cannot deliver that. The realistic target stays what §3 of the research plan states: AUC
+0.550 → ≥ 0.60 on dev, +1–2 points exact, ρ +0.005. If the hazard improves but the order does not, that
+is a null for the order and must be reported as one.
+
+**New candidate raised by D0 (E4b, not yet scheduled):** a dispersion/calibration term against the
+systematic compression (front over-rated, back under-rated). It targets the 36.8% back-field share and
+is cheaper than E4, but no stored experiment has isolated it, so it stays a second rung.

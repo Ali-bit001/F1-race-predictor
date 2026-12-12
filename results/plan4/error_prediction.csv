@@ -1,0 +1,322 @@
+section,item,model,subset,n,races,value,note
+1_winner_podium,winner_hit_rate,final,dev 2021-23|season=2021,22,22,0.4545,hits=10/22
+1_winner_podium,winner_hit_rate,grid,dev 2021-23|season=2021,22,22,0.5455,hits=12/22
+1_winner_podium,podium_set_hit_rate,final,dev 2021-23|season=2021,22,22,0.3182,hits=7/22; podium=set equality of predicted top-3 vs actual top-3 (stored podium def)
+1_winner_podium,podium_set_hit_rate,grid,dev 2021-23|season=2021,22,22,0.3182,hits=7/22
+1_winner_podium,winner_hit_rate,final,dev 2021-23|season=2022,22,22,0.5909,hits=13/22
+1_winner_podium,winner_hit_rate,grid,dev 2021-23|season=2022,22,22,0.4545,hits=10/22
+1_winner_podium,podium_set_hit_rate,final,dev 2021-23|season=2022,22,22,0.1818,hits=4/22; podium=set equality of predicted top-3 vs actual top-3 (stored podium def)
+1_winner_podium,podium_set_hit_rate,grid,dev 2021-23|season=2022,22,22,0.0909,hits=2/22
+1_winner_podium,winner_hit_rate,final,dev 2021-23|season=2023,22,22,0.8636,hits=19/22
+1_winner_podium,winner_hit_rate,grid,dev 2021-23|season=2023,22,22,0.6364,hits=14/22
+1_winner_podium,podium_set_hit_rate,final,dev 2021-23|season=2023,22,22,0.0909,hits=2/22; podium=set equality of predicted top-3 vs actual top-3 (stored podium def)
+1_winner_podium,podium_set_hit_rate,grid,dev 2021-23|season=2023,22,22,0.1818,hits=4/22
+1_winner_podium,winner_hit_rate,final,dev 2021-23|all seasons,66,66,0.6364,hits=42/66
+1_winner_podium,winner_hit_rate,grid,dev 2021-23|all seasons,66,66,0.5455,hits=36/66
+1_winner_podium,podium_set_hit_rate,final,dev 2021-23|all seasons,66,66,0.197,hits=13/66; podium=set equality of predicted top-3 vs actual top-3 (stored podium def)
+1_winner_podium,podium_set_hit_rate,grid,dev 2021-23|all seasons,66,66,0.197,hits=13/66
+1_winner_podium,winner_hit_rate,final,third look 2024-26|season=2024,24,24,0.375,hits=9/24
+1_winner_podium,winner_hit_rate,grid,third look 2024-26|season=2024,24,24,0.4583,hits=11/24
+1_winner_podium,podium_set_hit_rate,final,third look 2024-26|season=2024,24,24,0.2083,hits=5/24; podium=set equality of predicted top-3 vs actual top-3 (stored podium def)
+1_winner_podium,podium_set_hit_rate,grid,third look 2024-26|season=2024,24,24,0.2083,hits=5/24
+1_winner_podium,winner_hit_rate,final,third look 2024-26|season=2025,24,24,0.4167,hits=10/24
+1_winner_podium,winner_hit_rate,grid,third look 2024-26|season=2025,24,24,0.6667,hits=16/24
+1_winner_podium,podium_set_hit_rate,final,third look 2024-26|season=2025,24,24,0.2917,hits=7/24; podium=set equality of predicted top-3 vs actual top-3 (stored podium def)
+1_winner_podium,podium_set_hit_rate,grid,third look 2024-26|season=2025,24,24,0.3333,hits=8/24
+1_winner_podium,winner_hit_rate,final,third look 2024-26|season=2026,20,20,0.6,hits=12/20
+1_winner_podium,winner_hit_rate,grid,third look 2024-26|season=2026,20,20,0.7,hits=14/20
+1_winner_podium,podium_set_hit_rate,final,third look 2024-26|season=2026,20,20,0.3,hits=6/20; podium=set equality of predicted top-3 vs actual top-3 (stored podium def)
+1_winner_podium,podium_set_hit_rate,grid,third look 2024-26|season=2026,20,20,0.2,hits=4/20
+1_winner_podium,winner_hit_rate,final,third look 2024-26|all seasons,68,68,0.4559,hits=31/68
+1_winner_podium,winner_hit_rate,grid,third look 2024-26|all seasons,68,68,0.6029,hits=41/68
+1_winner_podium,podium_set_hit_rate,final,third look 2024-26|all seasons,68,68,0.2647,hits=18/68; podium=set equality of predicted top-3 vs actual top-3 (stored podium def)
+1_winner_podium,podium_set_hit_rate,grid,third look 2024-26|all seasons,68,68,0.25,hits=17/68
+1_winner_podium,winner_hit_rate,latent_111,dev 2021-23|season=2021,22,22,0.3182,hits=7/22
+1_winner_podium,winner_hit_rate,grid,dev 2021-23|season=2021,22,22,0.5455,hits=12/22
+1_winner_podium,podium_set_hit_rate,latent_111,dev 2021-23|season=2021,22,22,0.3182,hits=7/22; podium=set equality of predicted top-3 vs actual top-3 (stored podium def)
+1_winner_podium,podium_set_hit_rate,grid,dev 2021-23|season=2021,22,22,0.3182,hits=7/22
+1_winner_podium,winner_hit_rate,latent_111,dev 2021-23|season=2022,22,22,0.1364,hits=3/22
+1_winner_podium,winner_hit_rate,grid,dev 2021-23|season=2022,22,22,0.4545,hits=10/22
+1_winner_podium,podium_set_hit_rate,latent_111,dev 2021-23|season=2022,22,22,0.0909,hits=2/22; podium=set equality of predicted top-3 vs actual top-3 (stored podium def)
+1_winner_podium,podium_set_hit_rate,grid,dev 2021-23|season=2022,22,22,0.0909,hits=2/22
+1_winner_podium,winner_hit_rate,latent_111,dev 2021-23|season=2023,22,22,0.8636,hits=19/22
+1_winner_podium,winner_hit_rate,grid,dev 2021-23|season=2023,22,22,0.6364,hits=14/22
+1_winner_podium,podium_set_hit_rate,latent_111,dev 2021-23|season=2023,22,22,0.0455,hits=1/22; podium=set equality of predicted top-3 vs actual top-3 (stored podium def)
+1_winner_podium,podium_set_hit_rate,grid,dev 2021-23|season=2023,22,22,0.1818,hits=4/22
+1_winner_podium,winner_hit_rate,latent_111,dev 2021-23|all seasons,66,66,0.4394,hits=29/66
+1_winner_podium,winner_hit_rate,grid,dev 2021-23|all seasons,66,66,0.5455,hits=36/66
+1_winner_podium,podium_set_hit_rate,latent_111,dev 2021-23|all seasons,66,66,0.1515,hits=10/66; podium=set equality of predicted top-3 vs actual top-3 (stored podium def)
+1_winner_podium,podium_set_hit_rate,grid,dev 2021-23|all seasons,66,66,0.197,hits=13/66
+1_winner_podium,winner_hit_rate,latent_111,third look 2024-26|season=2024,24,24,0.4167,hits=10/24
+1_winner_podium,winner_hit_rate,grid,third look 2024-26|season=2024,24,24,0.4583,hits=11/24
+1_winner_podium,podium_set_hit_rate,latent_111,third look 2024-26|season=2024,24,24,0.1667,hits=4/24; podium=set equality of predicted top-3 vs actual top-3 (stored podium def)
+1_winner_podium,podium_set_hit_rate,grid,third look 2024-26|season=2024,24,24,0.2083,hits=5/24
+1_winner_podium,winner_hit_rate,latent_111,third look 2024-26|season=2025,24,24,0.5833,hits=14/24
+1_winner_podium,winner_hit_rate,grid,third look 2024-26|season=2025,24,24,0.6667,hits=16/24
+1_winner_podium,podium_set_hit_rate,latent_111,third look 2024-26|season=2025,24,24,0.3333,hits=8/24; podium=set equality of predicted top-3 vs actual top-3 (stored podium def)
+1_winner_podium,podium_set_hit_rate,grid,third look 2024-26|season=2025,24,24,0.3333,hits=8/24
+1_winner_podium,winner_hit_rate,latent_111,third look 2024-26|season=2026,20,20,0.6,hits=12/20
+1_winner_podium,winner_hit_rate,grid,third look 2024-26|season=2026,20,20,0.7,hits=14/20
+1_winner_podium,podium_set_hit_rate,latent_111,third look 2024-26|season=2026,20,20,0.1,hits=2/20; podium=set equality of predicted top-3 vs actual top-3 (stored podium def)
+1_winner_podium,podium_set_hit_rate,grid,third look 2024-26|season=2026,20,20,0.2,hits=4/20
+1_winner_podium,winner_hit_rate,latent_111,third look 2024-26|all seasons,68,68,0.5294,hits=36/68
+1_winner_podium,winner_hit_rate,grid,third look 2024-26|all seasons,68,68,0.6029,hits=41/68
+1_winner_podium,podium_set_hit_rate,latent_111,third look 2024-26|all seasons,68,68,0.2059,hits=14/68; podium=set equality of predicted top-3 vs actual top-3 (stored podium def)
+1_winner_podium,podium_set_hit_rate,grid,third look 2024-26|all seasons,68,68,0.25,hits=17/68
+1_winner_misses,winner_miss,final,dev 2021-23,1,1,"race 139 2021 R2: predicted hamilton (actual P2, classified=True) vs actual winner max_verstappen (predicted P3)",one row per missed race
+1_winner_misses,winner_miss,final,dev 2021-23,1,1,"race 142 2021 R5: predicted bottas (actual P19, classified=False) vs actual winner max_verstappen (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,dev 2021-23,1,1,"race 143 2021 R6: predicted hamilton (actual P15, classified=True) vs actual winner perez (predicted P4)",one row per missed race
+1_winner_misses,winner_miss,final,dev 2021-23,1,1,"race 144 2021 R7: predicted hamilton (actual P2, classified=True) vs actual winner max_verstappen (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,dev 2021-23,1,1,"race 145 2021 R8: predicted hamilton (actual P2, classified=True) vs actual winner max_verstappen (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,dev 2021-23,1,1,"race 148 2021 R11: predicted hamilton (actual P2, classified=True) vs actual winner ocon (predicted P9)",one row per missed race
+1_winner_misses,winner_miss,final,dev 2021-23,1,1,"race 149 2021 R12: predicted hamilton (actual P3, classified=True) vs actual winner max_verstappen (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,dev 2021-23,1,1,"race 150 2021 R13: predicted hamilton (actual P2, classified=True) vs actual winner max_verstappen (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,dev 2021-23,1,1,"race 151 2021 R14: predicted hamilton (actual P17, classified=False) vs actual winner ricciardo (predicted P3)",one row per missed race
+1_winner_misses,winner_miss,final,dev 2021-23,1,1,"race 154 2021 R17: predicted hamilton (actual P2, classified=True) vs actual winner max_verstappen (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,dev 2021-23,1,1,"race 155 2021 R18: predicted hamilton (actual P2, classified=True) vs actual winner max_verstappen (predicted P3)",one row per missed race
+1_winner_misses,winner_miss,final,dev 2021-23,1,1,"race 156 2021 R19: predicted max_verstappen (actual P2, classified=True) vs actual winner hamilton (predicted P4)",one row per missed race
+1_winner_misses,winner_miss,final,dev 2021-23,1,1,"race 160 2022 R1: predicted max_verstappen (actual P19, classified=True) vs actual winner leclerc (predicted P4)",one row per missed race
+1_winner_misses,winner_miss,final,dev 2021-23,1,1,"race 161 2022 R2: predicted perez (actual P4, classified=True) vs actual winner max_verstappen (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,dev 2021-23,1,1,"race 162 2022 R3: predicted max_verstappen (actual P18, classified=False) vs actual winner leclerc (predicted P4)",one row per missed race
+1_winner_misses,winner_miss,final,dev 2021-23,1,1,"race 166 2022 R7: predicted max_verstappen (actual P3, classified=True) vs actual winner perez (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,dev 2021-23,1,1,"race 169 2022 R10: predicted max_verstappen (actual P7, classified=True) vs actual winner sainz (predicted P3)",one row per missed race
+1_winner_misses,winner_miss,final,dev 2021-23,1,1,"race 170 2022 R11: predicted max_verstappen (actual P2, classified=True) vs actual winner leclerc (predicted P3)",one row per missed race
+1_winner_misses,winner_miss,final,dev 2021-23,1,1,"race 172 2022 R13: predicted russell (actual P3, classified=True) vs actual winner max_verstappen (predicted P5)",one row per missed race
+1_winner_misses,winner_miss,final,dev 2021-23,1,1,"race 173 2022 R14: predicted perez (actual P2, classified=True) vs actual winner max_verstappen (predicted P4)",one row per missed race
+1_winner_misses,winner_miss,final,dev 2021-23,1,1,"race 180 2022 R21: predicted max_verstappen (actual P6, classified=True) vs actual winner russell (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,dev 2021-23,1,1,"race 185 2023 R4: predicted max_verstappen (actual P2, classified=True) vs actual winner perez (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,dev 2021-23,1,1,"race 186 2023 R5: predicted perez (actual P2, classified=True) vs actual winner max_verstappen (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,dev 2021-23,1,1,"race 196 2023 R15: predicted russell (actual P16, classified=True) vs actual winner sainz (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 206 2024 R3: predicted max_verstappen (actual P19, classified=False) vs actual winner sainz (predicted P3)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 209 2024 R6: predicted max_verstappen (actual P2, classified=True) vs actual winner norris (predicted P5)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 211 2024 R8: predicted max_verstappen (actual P6, classified=True) vs actual winner leclerc (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 214 2024 R11: predicted max_verstappen (actual P5, classified=True) vs actual winner russell (predicted P3)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 215 2024 R12: predicted max_verstappen (actual P2, classified=True) vs actual winner hamilton (predicted P3)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 216 2024 R13: predicted max_verstappen (actual P5, classified=True) vs actual winner piastri (predicted P3)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 217 2024 R14: predicted perez (actual P7, classified=True) vs actual winner hamilton (predicted P4)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 218 2024 R15: predicted max_verstappen (actual P2, classified=True) vs actual winner norris (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 219 2024 R16: predicted norris (actual P3, classified=True) vs actual winner leclerc (predicted P5)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 220 2024 R17: predicted leclerc (actual P2, classified=True) vs actual winner piastri (predicted P4)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 221 2024 R18: predicted max_verstappen (actual P2, classified=True) vs actual winner norris (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 222 2024 R19: predicted max_verstappen (actual P3, classified=True) vs actual winner leclerc (predicted P4)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 223 2024 R20: predicted max_verstappen (actual P6, classified=True) vs actual winner sainz (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 224 2024 R21: predicted norris (actual P6, classified=True) vs actual winner max_verstappen (predicted P8)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 225 2024 R22: predicted max_verstappen (actual P5, classified=True) vs actual winner russell (predicted P3)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 228 2025 R1: predicted max_verstappen (actual P2, classified=True) vs actual winner norris (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 229 2025 R2: predicted max_verstappen (actual P4, classified=True) vs actual winner piastri (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 232 2025 R5: predicted max_verstappen (actual P2, classified=True) vs actual winner piastri (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 233 2025 R6: predicted max_verstappen (actual P4, classified=True) vs actual winner piastri (predicted P3)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 237 2025 R10: predicted max_verstappen (actual P2, classified=True) vs actual winner russell (predicted P3)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 239 2025 R12: predicted max_verstappen (actual P5, classified=True) vs actual winner norris (predicted P3)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 240 2025 R13: predicted norris (actual P2, classified=True) vs actual winner piastri (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 241 2025 R14: predicted piastri (actual P2, classified=True) vs actual winner norris (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 243 2025 R16: predicted norris (actual P2, classified=True) vs actual winner max_verstappen (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 245 2025 R18: predicted piastri (actual P4, classified=True) vs actual winner russell (predicted P4)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 246 2025 R19: predicted norris (actual P2, classified=True) vs actual winner max_verstappen (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 249 2025 R22: predicted norris (actual P19, classified=False) vs actual winner max_verstappen (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 250 2025 R23: predicted piastri (actual P2, classified=True) vs actual winner max_verstappen (predicted P3)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 251 2025 R24: predicted norris (actual P3, classified=True) vs actual winner max_verstappen (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 254 2026 R3: predicted piastri (actual P2, classified=True) vs actual winner antonelli (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 255 2026 R4: predicted max_verstappen (actual P5, classified=True) vs actual winner antonelli (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 256 2026 R5: predicted russell (actual P19, classified=False) vs actual winner antonelli (predicted P3)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 258 2026 R7: predicted russell (actual P2, classified=True) vs actual winner hamilton (predicted P3)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 260 2026 R9: predicted antonelli (actual P15, classified=True) vs actual winner leclerc (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 264 2026 R13: predicted russell (actual P2, classified=True) vs actual winner antonelli (predicted P8)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 265 2026 R14: predicted norris (actual P3, classified=True) vs actual winner antonelli (predicted P2)",one row per missed race
+1_winner_misses,winner_miss,final,third look 2024-26,1,1,"race 270 2026 R19: predicted hamilton (actual P2, classified=True) vs actual winner max_verstappen (predicted P3)",one row per missed race
+2_error_distribution,err_0_share_entries,final,dev 2021-23,1311,66,0.151,count=198
+2_error_distribution,err_0_share_abs_error,final,dev 2021-23,1311,66,0.0,AEsum=0 of total 4242
+2_error_distribution,err_1_share_entries,final,dev 2021-23,1311,66,0.225,count=295
+2_error_distribution,err_1_share_abs_error,final,dev 2021-23,1311,66,0.0695,AEsum=295 of total 4242
+2_error_distribution,err_2_share_entries,final,dev 2021-23,1311,66,0.1686,count=221
+2_error_distribution,err_2_share_abs_error,final,dev 2021-23,1311,66,0.1042,AEsum=442 of total 4242
+2_error_distribution,err_3_share_entries,final,dev 2021-23,1311,66,0.1312,count=172
+2_error_distribution,err_3_share_abs_error,final,dev 2021-23,1311,66,0.1216,AEsum=516 of total 4242
+2_error_distribution,err_4-6_share_entries,final,dev 2021-23,1311,66,0.1907,count=250
+2_error_distribution,err_4-6_share_abs_error,final,dev 2021-23,1311,66,0.2801,AEsum=1188 of total 4242
+2_error_distribution,err_7+_share_entries,final,dev 2021-23,1311,66,0.1335,count=175
+2_error_distribution,err_7+_share_abs_error,final,dev 2021-23,1311,66,0.4246,AEsum=1801 of total 4242
+2_error_distribution,share_abs_error_from_err>=4,final,dev 2021-23,1311,66,0.7046,pooled; per-race-mean share>=4 = 0.6674
+2_error_distribution,mae_pooled,final,dev 2021-23,1311,66,3.2357,
+2_error_distribution,mae_per_race_mean,final,dev 2021-23,1311,66,3.2358,
+2_error_distribution,err_0_share_entries,grid,dev 2021-23,1311,66,0.164,count=215
+2_error_distribution,err_0_share_abs_error,grid,dev 2021-23,1311,66,0.0,AEsum=0 of total 4716
+2_error_distribution,err_1_share_entries,grid,dev 2021-23,1311,66,0.1968,count=258
+2_error_distribution,err_1_share_abs_error,grid,dev 2021-23,1311,66,0.0547,AEsum=258 of total 4716
+2_error_distribution,err_2_share_entries,grid,dev 2021-23,1311,66,0.151,count=198
+2_error_distribution,err_2_share_abs_error,grid,dev 2021-23,1311,66,0.084,AEsum=396 of total 4716
+2_error_distribution,err_3_share_entries,grid,dev 2021-23,1311,66,0.1159,count=152
+2_error_distribution,err_3_share_abs_error,grid,dev 2021-23,1311,66,0.0967,AEsum=456 of total 4716
+2_error_distribution,err_4-6_share_entries,grid,dev 2021-23,1311,66,0.1991,count=261
+2_error_distribution,err_4-6_share_abs_error,grid,dev 2021-23,1311,66,0.267,AEsum=1259 of total 4716
+2_error_distribution,err_7+_share_entries,grid,dev 2021-23,1311,66,0.1732,count=227
+2_error_distribution,err_7+_share_abs_error,grid,dev 2021-23,1311,66,0.4977,AEsum=2347 of total 4716
+2_error_distribution,share_abs_error_from_err>=4,grid,dev 2021-23,1311,66,0.7646,pooled; per-race-mean share>=4 = 0.7230
+2_error_distribution,mae_pooled,grid,dev 2021-23,1311,66,3.5973,
+2_error_distribution,mae_per_race_mean,grid,dev 2021-23,1311,66,3.5951,
+2_error_distribution,err_0_share_entries,final,third look 2024-26,1384,68,0.1409,count=195
+2_error_distribution,err_0_share_abs_error,final,third look 2024-26,1384,68,0.0,AEsum=0 of total 4330
+2_error_distribution,err_1_share_entries,final,third look 2024-26,1384,68,0.2283,count=316
+2_error_distribution,err_1_share_abs_error,final,third look 2024-26,1384,68,0.073,AEsum=316 of total 4330
+2_error_distribution,err_2_share_entries,final,third look 2024-26,1384,68,0.1864,count=258
+2_error_distribution,err_2_share_abs_error,final,third look 2024-26,1384,68,0.1192,AEsum=516 of total 4330
+2_error_distribution,err_3_share_entries,final,third look 2024-26,1384,68,0.1301,count=180
+2_error_distribution,err_3_share_abs_error,final,third look 2024-26,1384,68,0.1247,AEsum=540 of total 4330
+2_error_distribution,err_4-6_share_entries,final,third look 2024-26,1384,68,0.1936,count=268
+2_error_distribution,err_4-6_share_abs_error,final,third look 2024-26,1384,68,0.2954,AEsum=1279 of total 4330
+2_error_distribution,err_7+_share_entries,final,third look 2024-26,1384,68,0.1207,count=167
+2_error_distribution,err_7+_share_abs_error,final,third look 2024-26,1384,68,0.3878,AEsum=1679 of total 4330
+2_error_distribution,share_abs_error_from_err>=4,final,third look 2024-26,1384,68,0.6831,pooled; per-race-mean share>=4 = 0.6315
+2_error_distribution,mae_pooled,final,third look 2024-26,1384,68,3.1286,
+2_error_distribution,mae_per_race_mean,final,third look 2024-26,1384,68,3.1292,
+2_error_distribution,err_0_share_entries,grid,third look 2024-26,1384,68,0.1618,count=224
+2_error_distribution,err_0_share_abs_error,grid,third look 2024-26,1384,68,0.0,AEsum=0 of total 4402
+2_error_distribution,err_1_share_entries,grid,third look 2024-26,1384,68,0.2319,count=321
+2_error_distribution,err_1_share_abs_error,grid,third look 2024-26,1384,68,0.0729,AEsum=321 of total 4402
+2_error_distribution,err_2_share_entries,grid,third look 2024-26,1384,68,0.172,count=238
+2_error_distribution,err_2_share_abs_error,grid,third look 2024-26,1384,68,0.1081,AEsum=476 of total 4402
+2_error_distribution,err_3_share_entries,grid,third look 2024-26,1384,68,0.1156,count=160
+2_error_distribution,err_3_share_abs_error,grid,third look 2024-26,1384,68,0.109,AEsum=480 of total 4402
+2_error_distribution,err_4-6_share_entries,grid,third look 2024-26,1384,68,0.1929,count=267
+2_error_distribution,err_4-6_share_abs_error,grid,third look 2024-26,1384,68,0.2928,AEsum=1289 of total 4402
+2_error_distribution,err_7+_share_entries,grid,third look 2024-26,1384,68,0.1257,count=174
+2_error_distribution,err_7+_share_abs_error,grid,third look 2024-26,1384,68,0.4171,AEsum=1836 of total 4402
+2_error_distribution,share_abs_error_from_err>=4,grid,third look 2024-26,1384,68,0.7099,pooled; per-race-mean share>=4 = 0.6660
+2_error_distribution,mae_pooled,grid,third look 2024-26,1384,68,3.1806,
+2_error_distribution,mae_per_race_mean,grid,third look 2024-26,1384,68,3.176,
+3_fewest_swaps,adjacent_swaps_per_race,final,dev 2021-23,1311,66,42.909,median=40.0 min=18 max=97; min adjacent swaps to sort predicted order into true order = inversion count
+3_fewest_swaps,adjacent_swaps_per_entry_inv_over_n,final,dev 2021-23,1311,66,2.1605,normalised by n (per-race mean)
+3_fewest_swaps,adjacent_swaps_per_pair_inv_over_Cn2,final,dev 2021-23,1311,66,0.2292,share of all driver pairs inverted (per-race mean); Kendall-type disorder
+3_fewest_swaps,adjacent_swaps_per_entry_inv_over_nm1,final,dev 2021-23,1311,66,2.2751,per-race mean
+3_fewest_swaps,share_entries_displaced_err>=1,final,dev 2021-23,1311,66,0.849,
+3_fewest_swaps,adjacent_swaps_per_race,grid,dev 2021-23,1311,66,49.152,median=49.5 min=3 max=92; min adjacent swaps to sort predicted order into true order = inversion count
+3_fewest_swaps,adjacent_swaps_per_entry_inv_over_n,grid,dev 2021-23,1311,66,2.4729,normalised by n (per-race mean)
+3_fewest_swaps,adjacent_swaps_per_pair_inv_over_Cn2,grid,dev 2021-23,1311,66,0.2621,share of all driver pairs inverted (per-race mean); Kendall-type disorder
+3_fewest_swaps,adjacent_swaps_per_entry_inv_over_nm1,grid,dev 2021-23,1311,66,2.604,per-race mean
+3_fewest_swaps,share_entries_displaced_err>=1,grid,dev 2021-23,1311,66,0.836,
+3_fewest_swaps,adjacent_swaps_per_race,final,third look 2024-26,1384,68,42.029,median=39.0 min=12 max=95; min adjacent swaps to sort predicted order into true order = inversion count
+3_fewest_swaps,adjacent_swaps_per_entry_inv_over_n,final,third look 2024-26,1384,68,2.0668,normalised by n (per-race mean)
+3_fewest_swaps,adjacent_swaps_per_pair_inv_over_Cn2,final,third look 2024-26,1384,68,0.2144,share of all driver pairs inverted (per-race mean); Kendall-type disorder
+3_fewest_swaps,adjacent_swaps_per_entry_inv_over_nm1,final,third look 2024-26,1384,68,2.174,per-race mean
+3_fewest_swaps,share_entries_displaced_err>=1,final,third look 2024-26,1384,68,0.8591,
+3_fewest_swaps,adjacent_swaps_per_race,grid,third look 2024-26,1384,68,44.176,median=42.5 min=11 max=91; min adjacent swaps to sort predicted order into true order = inversion count
+3_fewest_swaps,adjacent_swaps_per_entry_inv_over_n,grid,third look 2024-26,1384,68,2.1671,normalised by n (per-race mean)
+3_fewest_swaps,adjacent_swaps_per_pair_inv_over_Cn2,grid,third look 2024-26,1384,68,0.2242,share of all driver pairs inverted (per-race mean); Kendall-type disorder
+3_fewest_swaps,adjacent_swaps_per_entry_inv_over_nm1,grid,third look 2024-26,1384,68,2.2792,per-race mean
+3_fewest_swaps,share_entries_displaced_err>=1,grid,third look 2024-26,1384,68,0.8382,
+4_retirement_decomp,oracle_upper_bound_exact_per_race,final,dev 2021-23,1311,66,0.3108,"ASSUMPTION: retirements (classified==False) placed at true positions; finishers keep model relative order, compressed into the true finisher slots [= actual positions of finishers in ascending order]. Original exact/race=0.1512. Upper bound on perfect DNF knowledge in this model's own output."
+4_retirement_decomp,oracle_upper_bound_mae_per_race,final,dev 2021-23,1311,66,1.9476,same assumption; original MAE/race=3.2358; delta=-1.2882
+4_retirement_decomp,oracle_upper_bound_rho_per_race,final,dev 2021-23,1311,66,0.8566,same assumption; original rho=0.6632
+4_retirement_decomp,oracle_gain_exact_points,final,dev 2021-23,1311,66,15.961,"percentage points, per-race mean"
+4_retirement_decomp,oracle_upper_bound_exact_per_race,grid,dev 2021-23,1311,66,0.3008,same oracle construction applied to grid order; for reference only
+4_retirement_decomp,exact_rate_pooled,final,dev 2021-23,157,59,0.0764,retired classified==False
+4_retirement_decomp,exact_rate_pooled,grid,dev 2021-23,157,59,0.051,retired classified==False
+4_retirement_decomp,mean_abs_rank_error,final,dev 2021-23,157,59,7.268,retired classified==False
+4_retirement_decomp,mean_abs_rank_error,grid,dev 2021-23,157,59,7.58,retired classified==False
+4_retirement_decomp,share_of_total_abs_error,final,dev 2021-23,157,59,0.269,retired classified==False; AEsum=1141 of 4242
+4_retirement_decomp,share_of_total_abs_error,grid,dev 2021-23,157,59,0.2523,retired classified==False; AEsum=1190 of 4716
+4_retirement_decomp,exact_rate_pooled,final,dev 2021-23,1154,66,0.1612,finishers classified==True
+4_retirement_decomp,exact_rate_pooled,grid,dev 2021-23,1154,66,0.1794,finishers classified==True
+4_retirement_decomp,mean_abs_rank_error,final,dev 2021-23,1154,66,2.687,finishers classified==True
+4_retirement_decomp,mean_abs_rank_error,grid,dev 2021-23,1154,66,3.055,finishers classified==True
+4_retirement_decomp,share_of_total_abs_error,final,dev 2021-23,1154,66,0.731,finishers classified==True; AEsum=3101 of 4242
+4_retirement_decomp,share_of_total_abs_error,grid,dev 2021-23,1154,66,0.7477,finishers classified==True; AEsum=3526 of 4716
+4_retirement_decomp,exact_rate_pooled,final,dev 2021-23,1311,66,0.151,all
+4_retirement_decomp,exact_rate_pooled,grid,dev 2021-23,1311,66,0.164,all
+4_retirement_decomp,mean_abs_rank_error,final,dev 2021-23,1311,66,3.236,all
+4_retirement_decomp,mean_abs_rank_error,grid,dev 2021-23,1311,66,3.597,all
+4_retirement_decomp,share_of_total_abs_error,final,dev 2021-23,1311,66,1.0,all; AEsum=4242 of 4242
+4_retirement_decomp,share_of_total_abs_error,grid,dev 2021-23,1311,66,1.0,all; AEsum=4716 of 4716
+4_retirement_decomp,oracle_finishers_exact_pooled,final,dev 2021-23,1154,66,0.2166,finishers' exact rate after oracle re-slotting (their relative model order unchanged)
+4_retirement_decomp,oracle_upper_bound_exact_per_race,final,third look 2024-26,1384,68,0.2937,"ASSUMPTION: retirements (classified==False) placed at true positions; finishers keep model relative order, compressed into the true finisher slots [= actual positions of finishers in ascending order]. Original exact/race=0.1414. Upper bound on perfect DNF knowledge in this model's own output."
+4_retirement_decomp,oracle_upper_bound_mae_per_race,final,third look 2024-26,1384,68,2.0207,same assumption; original MAE/race=3.1292; delta=-1.1084
+4_retirement_decomp,oracle_upper_bound_rho_per_race,final,third look 2024-26,1384,68,0.8596,same assumption; original rho=0.7058
+4_retirement_decomp,oracle_gain_exact_points,final,third look 2024-26,1384,68,15.23,"percentage points, per-race mean"
+4_retirement_decomp,oracle_upper_bound_exact_per_race,grid,third look 2024-26,1384,68,0.3075,same oracle construction applied to grid order; for reference only
+4_retirement_decomp,exact_rate_pooled,final,third look 2024-26,169,60,0.071,retired classified==False
+4_retirement_decomp,exact_rate_pooled,grid,third look 2024-26,169,60,0.1006,retired classified==False
+4_retirement_decomp,mean_abs_rank_error,final,third look 2024-26,169,60,6.189,retired classified==False
+4_retirement_decomp,mean_abs_rank_error,grid,third look 2024-26,169,60,6.071,retired classified==False
+4_retirement_decomp,share_of_total_abs_error,final,third look 2024-26,169,60,0.2416,retired classified==False; AEsum=1046 of 4330
+4_retirement_decomp,share_of_total_abs_error,grid,third look 2024-26,169,60,0.2331,retired classified==False; AEsum=1026 of 4402
+4_retirement_decomp,exact_rate_pooled,final,third look 2024-26,1215,68,0.1506,finishers classified==True
+4_retirement_decomp,exact_rate_pooled,grid,third look 2024-26,1215,68,0.1704,finishers classified==True
+4_retirement_decomp,mean_abs_rank_error,final,third look 2024-26,1215,68,2.703,finishers classified==True
+4_retirement_decomp,mean_abs_rank_error,grid,third look 2024-26,1215,68,2.779,finishers classified==True
+4_retirement_decomp,share_of_total_abs_error,final,third look 2024-26,1215,68,0.7584,finishers classified==True; AEsum=3284 of 4330
+4_retirement_decomp,share_of_total_abs_error,grid,third look 2024-26,1215,68,0.7669,finishers classified==True; AEsum=3376 of 4402
+4_retirement_decomp,exact_rate_pooled,final,third look 2024-26,1384,68,0.1409,all
+4_retirement_decomp,exact_rate_pooled,grid,third look 2024-26,1384,68,0.1618,all
+4_retirement_decomp,mean_abs_rank_error,final,third look 2024-26,1384,68,3.129,all
+4_retirement_decomp,mean_abs_rank_error,grid,third look 2024-26,1384,68,3.181,all
+4_retirement_decomp,share_of_total_abs_error,final,third look 2024-26,1384,68,1.0,all; AEsum=4330 of 4330
+4_retirement_decomp,share_of_total_abs_error,grid,third look 2024-26,1384,68,1.0,all; AEsum=4402 of 4402
+4_retirement_decomp,oracle_finishers_exact_pooled,final,third look 2024-26,1215,68,0.1959,finishers' exact rate after oracle re-slotting (their relative model order unchanged)
+5_dnf_hazard,auc_per_race_mean_stored,dnf_hazard_M07,dev 2021-23,1311,66,0.5502,stored metrics.json; pooled AUC=0.5508; races with both classes fewer than total (see leaderboard_dnf.csv)
+5_dnf_hazard,auc_pooled_recomputed,dnf_hazard_M07,dev 2021-23,1311,66,0.5508,"Mann-Whitney on stored per-entry p_dnf, pooled over entries"
+5_dnf_hazard,brier_per_race_mean_stored,dnf_hazard_M07,dev 2021-23,1311,66,0.1063,stored; pooled Brier=0.1061; const-reference brier=0.1075
+5_dnf_hazard,logloss_per_race_mean_stored,dnf_hazard_M07,dev 2021-23,1311,66,0.3698,stored; pooled logloss=0.3694; const-reference logloss=0.3745
+5_dnf_hazard,dnf_rate,dnf_hazard_M07,dev 2021-23,1311,66,0.1198,dnf entries=157
+5_dnf_calibration_decile,decile_1_pred_minus_obs,dnf_hazard_M07,dev 2021-23,132,66,-0.0665,"pred_mean=0.0623 obs_rate=0.1288 p_range=[0.0314,0.0781] n=132"
+5_dnf_calibration_decile,decile_2_pred_minus_obs,dnf_hazard_M07,dev 2021-23,131,66,0.0422,"pred_mean=0.0880 obs_rate=0.0458 p_range=[0.0782,0.0969] n=131"
+5_dnf_calibration_decile,decile_3_pred_minus_obs,dnf_hazard_M07,dev 2021-23,131,66,-0.0335,"pred_mean=0.1039 obs_rate=0.1374 p_range=[0.0969,0.1092] n=131"
+5_dnf_calibration_decile,decile_4_pred_minus_obs,dnf_hazard_M07,dev 2021-23,131,66,0.0306,"pred_mean=0.1146 obs_rate=0.0840 p_range=[0.1095,0.1192] n=131"
+5_dnf_calibration_decile,decile_5_pred_minus_obs,dnf_hazard_M07,dev 2021-23,131,66,0.0169,"pred_mean=0.1238 obs_rate=0.1069 p_range=[0.1194,0.1288] n=131"
+5_dnf_calibration_decile,decile_6_pred_minus_obs,dnf_hazard_M07,dev 2021-23,131,66,0.0133,"pred_mean=0.1354 obs_rate=0.1221 p_range=[0.1290,0.1426] n=131"
+5_dnf_calibration_decile,decile_7_pred_minus_obs,dnf_hazard_M07,dev 2021-23,131,66,0.0116,"pred_mean=0.1490 obs_rate=0.1374 p_range=[0.1427,0.1545] n=131"
+5_dnf_calibration_decile,decile_8_pred_minus_obs,dnf_hazard_M07,dev 2021-23,131,66,0.025,"pred_mean=0.1624 obs_rate=0.1374 p_range=[0.1546,0.1700] n=131"
+5_dnf_calibration_decile,decile_9_pred_minus_obs,dnf_hazard_M07,dev 2021-23,131,66,0.0258,"pred_mean=0.1784 obs_rate=0.1527 p_range=[0.1700,0.1895] n=131"
+5_dnf_calibration_decile,decile_10_pred_minus_obs,dnf_hazard_M07,dev 2021-23,131,66,0.0672,"pred_mean=0.2123 obs_rate=0.1450 p_range=[0.1899,0.3131] n=131"
+5_dnf_hazard,auc_per_race_mean_stored,dnf_hazard_M07,test_stable 2024-25,952,48,0.6067,stored metrics.json; pooled AUC=0.5674; races with both classes fewer than total (see leaderboard_dnf.csv)
+5_dnf_hazard,auc_pooled_recomputed,dnf_hazard_M07,test_stable 2024-25,952,48,0.5674,"Mann-Whitney on stored per-entry p_dnf, pooled over entries"
+5_dnf_hazard,brier_per_race_mean_stored,dnf_hazard_M07,test_stable 2024-25,952,48,0.0907,stored; pooled Brier=0.0905; const-reference brier=0.0933
+5_dnf_hazard,logloss_per_race_mean_stored,dnf_hazard_M07,test_stable 2024-25,952,48,0.3253,stored; pooled logloss=0.3247; const-reference logloss=0.3380
+5_dnf_hazard,dnf_rate,dnf_hazard_M07,test_stable 2024-25,952,48,0.1008,dnf entries=96
+5_dnf_calibration_decile,decile_1_pred_minus_obs,dnf_hazard_M07,test_stable 2024-25,96,48,0.0416,"pred_mean=0.0624 obs_rate=0.0208 p_range=[0.0370,0.0693] n=96"
+5_dnf_calibration_decile,decile_2_pred_minus_obs,dnf_hazard_M07,test_stable 2024-25,95,48,0.0105,"pred_mean=0.0737 obs_rate=0.0632 p_range=[0.0694,0.0780] n=95"
+5_dnf_calibration_decile,decile_3_pred_minus_obs,dnf_hazard_M07,test_stable 2024-25,95,48,-0.0237,"pred_mean=0.0815 obs_rate=0.1053 p_range=[0.0780,0.0856] n=95"
+5_dnf_calibration_decile,decile_4_pred_minus_obs,dnf_hazard_M07,test_stable 2024-25,95,48,-0.0056,"pred_mean=0.0891 obs_rate=0.0947 p_range=[0.0856,0.0932] n=95"
+5_dnf_calibration_decile,decile_5_pred_minus_obs,dnf_hazard_M07,test_stable 2024-25,95,48,-0.0286,"pred_mean=0.0978 obs_rate=0.1263 p_range=[0.0932,0.1024] n=95"
+5_dnf_calibration_decile,decile_6_pred_minus_obs,dnf_hazard_M07,test_stable 2024-25,95,48,-0.0406,"pred_mean=0.1068 obs_rate=0.1474 p_range=[0.1025,0.1117] n=95"
+5_dnf_calibration_decile,decile_7_pred_minus_obs,dnf_hazard_M07,test_stable 2024-25,95,48,0.0011,"pred_mean=0.1169 obs_rate=0.1158 p_range=[0.1117,0.1223] n=95"
+5_dnf_calibration_decile,decile_8_pred_minus_obs,dnf_hazard_M07,test_stable 2024-25,95,48,0.032,"pred_mean=0.1268 obs_rate=0.0947 p_range=[0.1224,0.1317] n=95"
+5_dnf_calibration_decile,decile_9_pred_minus_obs,dnf_hazard_M07,test_stable 2024-25,95,48,-0.03,"pred_mean=0.1384 obs_rate=0.1684 p_range=[0.1318,0.1455] n=95"
+5_dnf_calibration_decile,decile_10_pred_minus_obs,dnf_hazard_M07,test_stable 2024-25,96,48,0.086,"pred_mean=0.1589 obs_rate=0.0729 p_range=[0.1460,0.1936] n=96"
+5_dnf_hazard,auc_per_race_mean_stored,dnf_hazard_M07,test_shift 2026 R1-20,432,20,0.7256,stored metrics.json; pooled AUC=0.6964; races with both classes fewer than total (see leaderboard_dnf.csv)
+5_dnf_hazard,auc_pooled_recomputed,dnf_hazard_M07,test_shift 2026 R1-20,432,20,0.6964,"Mann-Whitney on stored per-entry p_dnf, pooled over entries"
+5_dnf_hazard,brier_per_race_mean_stored,dnf_hazard_M07,test_shift 2026 R1-20,432,20,0.1314,stored; pooled Brier=0.1313; const-reference brier=0.1410
+5_dnf_hazard,logloss_per_race_mean_stored,dnf_hazard_M07,test_shift 2026 R1-20,432,20,0.4241,stored; pooled logloss=0.4238; const-reference logloss=0.4563
+5_dnf_hazard,dnf_rate,dnf_hazard_M07,test_shift 2026 R1-20,432,20,0.169,dnf entries=73
+5_dnf_calibration_decile,decile_1_pred_minus_obs,dnf_hazard_M07,test_shift 2026 R1-20,44,20,-0.0313,"pred_mean=0.0824 obs_rate=0.1136 p_range=[0.0647,0.0903] n=44"
+5_dnf_calibration_decile,decile_2_pred_minus_obs,dnf_hazard_M07,test_shift 2026 R1-20,43,20,0.0249,"pred_mean=0.0947 obs_rate=0.0698 p_range=[0.0904,0.0990] n=43"
+5_dnf_calibration_decile,decile_3_pred_minus_obs,dnf_hazard_M07,test_shift 2026 R1-20,43,20,-0.0584,"pred_mean=0.1044 obs_rate=0.1628 p_range=[0.0991,0.1089] n=43"
+5_dnf_calibration_decile,decile_4_pred_minus_obs,dnf_hazard_M07,test_shift 2026 R1-20,43,20,0.0202,"pred_mean=0.1132 obs_rate=0.0930 p_range=[0.1091,0.1178] n=43"
+5_dnf_calibration_decile,decile_5_pred_minus_obs,dnf_hazard_M07,test_shift 2026 R1-20,43,20,0.1251,"pred_mean=0.1251 obs_rate=0.0000 p_range=[0.1183,0.1309] n=43"
+5_dnf_calibration_decile,decile_6_pred_minus_obs,dnf_hazard_M07,test_shift 2026 R1-20,43,20,0.0447,"pred_mean=0.1377 obs_rate=0.0930 p_range=[0.1309,0.1431] n=43"
+5_dnf_calibration_decile,decile_7_pred_minus_obs,dnf_hazard_M07,test_shift 2026 R1-20,43,20,-0.037,"pred_mean=0.1491 obs_rate=0.1860 p_range=[0.1432,0.1564] n=43"
+5_dnf_calibration_decile,decile_8_pred_minus_obs,dnf_hazard_M07,test_shift 2026 R1-20,43,20,0.0542,"pred_mean=0.1704 obs_rate=0.1163 p_range=[0.1575,0.1842] n=43"
+5_dnf_calibration_decile,decile_9_pred_minus_obs,dnf_hazard_M07,test_shift 2026 R1-20,43,20,-0.2128,"pred_mean=0.2058 obs_rate=0.4186 p_range=[0.1843,0.2354] n=43"
+5_dnf_calibration_decile,decile_10_pred_minus_obs,dnf_hazard_M07,test_shift 2026 R1-20,44,20,-0.1448,"pred_mean=0.2871 obs_rate=0.4318 p_range=[0.2358,0.3641] n=44"
+5_dnf_hazard,auc_pooled_recomputed,dnf_hazard_M07,third look 2024-26 pooled (stable+shift),1384,68,0.6291,pooled over entries; no stored combined metric
+5_dnf_hazard,brier_pooled_recomputed,dnf_hazard_M07,third look 2024-26 pooled (stable+shift),1384,68,0.1033,
+5_dnf_hazard,logloss_pooled_recomputed,dnf_hazard_M07,third look 2024-26 pooled (stable+shift),1384,68,0.3557,
+5_dnf_calibration_decile,decile_1_pred_minus_obs,dnf_hazard_M07,third look 2024-26 pooled (stable+shift),139,68,0.0291,"pred_mean=0.0651 obs_rate=0.0360 p_range=[0.0370,0.0737] n=139"
+5_dnf_calibration_decile,decile_2_pred_minus_obs,dnf_hazard_M07,third look 2024-26 pooled (stable+shift),138,68,-0.0014,"pred_mean=0.0783 obs_rate=0.0797 p_range=[0.0737,0.0828] n=138"
+5_dnf_calibration_decile,decile_3_pred_minus_obs,dnf_hazard_M07,third look 2024-26 pooled (stable+shift),138,68,-0.0142,"pred_mean=0.0873 obs_rate=0.1014 p_range=[0.0829,0.0917] n=138"
+5_dnf_calibration_decile,decile_4_pred_minus_obs,dnf_hazard_M07,third look 2024-26 pooled (stable+shift),139,68,-0.0262,"pred_mean=0.0961 obs_rate=0.1223 p_range=[0.0918,0.1008] n=139"
+5_dnf_calibration_decile,decile_5_pred_minus_obs,dnf_hazard_M07,third look 2024-26 pooled (stable+shift),138,68,-0.0467,"pred_mean=0.1055 obs_rate=0.1522 p_range=[0.1011,0.1102] n=138"
+5_dnf_calibration_decile,decile_6_pred_minus_obs,dnf_hazard_M07,third look 2024-26 pooled (stable+shift),138,68,0.0063,"pred_mean=0.1150 obs_rate=0.1087 p_range=[0.1103,0.1205] n=138"
+5_dnf_calibration_decile,decile_7_pred_minus_obs,dnf_hazard_M07,third look 2024-26 pooled (stable+shift),139,68,0.0754,"pred_mean=0.1257 obs_rate=0.0504 p_range=[0.1206,0.1304] n=139"
+5_dnf_calibration_decile,decile_8_pred_minus_obs,dnf_hazard_M07,third look 2024-26 pooled (stable+shift),138,68,-0.0003,"pred_mean=0.1374 obs_rate=0.1377 p_range=[0.1305,0.1436] n=138"
+5_dnf_calibration_decile,decile_9_pred_minus_obs,dnf_hazard_M07,third look 2024-26 pooled (stable+shift),138,68,0.0147,"pred_mean=0.1524 obs_rate=0.1377 p_range=[0.1437,0.1655] n=138"
+5_dnf_calibration_decile,decile_10_pred_minus_obs,dnf_hazard_M07,third look 2024-26 pooled (stable+shift),139,68,-0.0748,"pred_mean=0.2201 obs_rate=0.2950 p_range=[0.1662,0.3641] n=139"
+6_largest_error_source,share_abs_error_retirements,final,dev 2021-23,157,66,0.269,AEsum=1141 of 4242; classified==False entries
+6_largest_error_source,share_abs_error_finishers_actual_1-3_front,final,dev 2021-23,198,66,0.0714,"AEsum=303 of 4242; finishers only, by actual position"
+6_largest_error_source,share_abs_error_finishers_actual_4-10_mid,final,dev 2021-23,462,66,0.2916,"AEsum=1237 of 4242; finishers only, by actual position"
+6_largest_error_source,share_abs_error_finishers_actual_11plus_back,final,dev 2021-23,494,66,0.368,"AEsum=1561 of 4242; finishers only, by actual position"
+6_largest_error_source,largest_single_source,final,dev 2021-23,1311,66,back-of-field finishers (actual 11+) among the four named sources,see shares above; retirements are the largest PER-ENTRY error (MAE 7.27 dev / 6.19 third) but not the largest aggregate share
+6_largest_error_source,share_abs_error_retirements,final,third look 2024-26,169,68,0.2416,AEsum=1046 of 4330; classified==False entries
+6_largest_error_source,share_abs_error_finishers_actual_1-3_front,final,third look 2024-26,204,68,0.0737,"AEsum=319 of 4330; finishers only, by actual position"
+6_largest_error_source,share_abs_error_finishers_actual_4-10_mid,final,third look 2024-26,476,68,0.2956,"AEsum=1280 of 4330; finishers only, by actual position"
+6_largest_error_source,share_abs_error_finishers_actual_11plus_back,final,third look 2024-26,535,68,0.3891,"AEsum=1685 of 4330; finishers only, by actual position"
+6_largest_error_source,largest_single_source,final,third look 2024-26,1384,68,back-of-field finishers (actual 11+) among the four named sources,see shares above; retirements are the largest PER-ENTRY error (MAE 7.27 dev / 6.19 third) but not the largest aggregate share
