@@ -1,184 +1,165 @@
-# Plan 4 — final audit and closure (updated for the five closure conditions)
+# Plan 4 — final audit and closure (post-triage)
 
-Audit and reproducibility task. No prediction feature, champion or model change. Branch `plan4/e4e5`,
-HEAD at audit start `a56c808`, working tree carried only the new closure files. Holdout still untouched.
+Audit and reproducibility task. No prediction feature, champion or model change. Branch `plan4/e4e5`.
 
-**Status: NOT reproducibility-ready.** Three of five conditions are complete (T4, pits dedupe, and the
-ingestion audit itself); two are **BLOCKED** by the still-running ingestion; one (E5) awaits an owner
-decision that this task is not authorised to make unilaterally.
+**Status: NOT reproducible-ready — and the reason is now specific rather than generic.** Three of five
+conditions closed; E5 decided (DROP); historical ingest stopped at owner request; the acceptance suite was
+run on a quiet dataset and **classified**, and it exposed a freeze-integrity blocker that outranks
+everything else in this report.
 
 ---
 
-## 1. Final closure-condition status
+## 1. Closure-condition status
 
 | # | Condition | Status | Evidence |
 |---|---|---|---|
-| 1 | T4 preregistration | **DONE — with a wiring gap** | `methodologies/P3_final/T4_PREREG.md`, sha256 `1883dab914b6460b3084e304bfb447474f351c2ef163680c0ee8b7362686ad8d`; `score.py` still computes T1–T3 only |
-| 2 | Historical laps 2014–2022 | **BLOCKED** | 63 raw lap files present of ~180 races; `laps.parquet` still covers 2023–2026 only |
-| 3 | Pit-stop deduplication | **DONE** | `src/pitlane/data/pits.py`, 11 tests passing, applied: 13,397 → 10,136 rows, 0 duplicate keys |
-| 4 | E5 adjudication | **PENDING OWNER** | recommendation: **DROP**; rationale in §5, alternative preserved |
-| 5 | Test-suite triage | **BLOCKED** | ingestion still writing; dataset manifest + procedure recorded (§6) |
+| 1 | T4 preregistration | **DONE — wiring outstanding** | `methodologies/P3_final/T4_PREREG.md`, sha256 `1883dab9…86ad8d`; `score.py` still computes T1–T3 |
+| 2 | Historical laps 2014–2022 | **BLOCKED — partial, stopped by owner** | 63 raw race files of ~180; `laps.parquet` still 2023–2026 only; resumable |
+| 3 | Pit-stop deduplication | **DONE** | `src/pitlane/data/pits.py`, 11 tests; 13,397 → 10,136 rows, 0 duplicate keys |
+| 4 | E5 adjudication | **DONE — DROP** | owner decision; recorded in `plan-4.md` §3/§8 and §5 below |
+| 5 | Test-suite triage | **DONE — reveals a blocker** | quiet-dataset run: 161 failed / 1,177 passed / 224 skipped / 66 errors in 35:41; causes §6 |
 
 ## 2. T4 preregistration record
 
-**Original specification recovered, with a recorded conflict.** The repo had only plan-4 §2 ("T4 (exact
-rate vs grid) … read at n ≥ 40") and three method cards citing it. The frozen
-`HOLDOUT_PREREG.md` §5 says something different: exact-vs-grid is **secondary**, "counts as met only if
-the interval excludes 0 at n ≥ 20".
+**Conflict found and resolved.** The frozen `HOLDOUT_PREREG.md` §5 treats exact-vs-grid as **secondary at
+n ≥ 20**; plan-4 §2 makes **T4 primary at n ≥ 40**. Filed as a **new pre-registration** — which the frozen
+file explicitly permits ("a later change is a new pre-registration, and races run before that change cannot
+count for it") and which is legal because n = 0 races have been scored.
 
-Resolution, filed as a **new pre-registration** (which the frozen file's preamble explicitly allows:
-"a later change is a new pre-registration, and races run before that change cannot count for it"; n = 0
-races have been scored, so it covers all of them):
+Fixed in `T4_PREREG.md` (sha256 `1883dab914b6460b3084e304bfb447474f351c2ef163680c0ee8b7362686ad8d`):
+hypothesis (`final` beats grid on per-race exact rate), population (`race_id > 271`, classified, date
+order), timestamp (pre-race, post-qualifying), prediction source (walk-forward `plan3/final.py` path; grid
+with outcome-free ties), paired bootstrap 10,000/seed 0, **single read at n ≥ 40**, **Holm across T1–T4**
+(family widened from three, cost stated), accept/reject, and leakage rules.
 
-- **Hypothesis:** on fresh-holdout races the frozen champion `final` has a higher mean per-race
-  exact-position rate than starting-grid order.
-- **Population:** every race with `race_id > 271` with a classified result, in date order; every scored
-  entry. **Timestamp:** pre-race, post-qualifying (H2). **Prediction source:** the walk-forward score
-  order from `plan3/final.py` via `score.py`; grid order with outcome-free `driverId` ties.
-- **Test:** per-race `exact(final) − exact(grid)`; paired bootstrap 10,000 resamples, seed 0, 95%.
-- **Read:** once, at the first point where **n ≥ 40**; no read at n = 20; no stopping.
-- **Multiplicity:** Holm across **T1–T4** (family grows from three to four — stated as the cost of
-  promoting the test).
-- **Accept:** interval strictly above 0 after Holm. **Reject:** includes 0 or below → "grid order remains
-  the best pre-race exact-hit predictor". Nothing "promising".
-- **Leakage:** nothing tuned on `race_id > 271`; frozen config and row hashes verified by `score.py`
-  before any scoring; this file's hash is reported with any reading.
-
-**Gap, stated rather than hidden:** `score.py` lists three tests in `TESTS` and `holdout.py` writes the
-T1–T3 payload. T4 is pre-registered but **not executable** until that code changes. That change is
-outside this task's authorisation, so it is owed before the first fresh race.
+**Outstanding:** `score.py`/`holdout.py` list three tests; T4 is registered but not executable until that
+code changes. This task was not authorised to modify scoring code.
 
 ## 3. Historical ingestion audit
 
-Machine-readable: `results/plan4/ingestion_audit.json`; checksums §7.
+`results/plan4/ingestion_audit.json` · `results/plan4/dataset_manifest.json`.
 
-| Dataset | Rows | Seasons | Key duplicates | Findings |
+| Dataset | Rows | Seasons | Dups on key | Findings |
 |---|---|---|---|---|
-| `entries` | 5,569 | 2014–2026, 275 races | 0 `(race_id, driverId)` | **complete**; 0 missing `pos`/`grid`/`quali`/`lineage`; `race_id` contiguous |
-| `laps` | 104,280 | **2023–2026 only** | 0 | 100% OpenF1; 358 null `lap_time_s`; **2014–2022 entirely missing** (all 9 seasons, 180 races) |
-| `pits` | 13,397 → **10,136** after dedupe | 2014–2026 | 0 after dedupe | 3,261 cross-source pairs collapsed; 3,270 `duration_s` recovered from `lane_duration_s`; 16 nulls remain; one 2021 race absent |
-| `stints` | 5,422 | 2023–2026 | 0 | OpenF1 only; expected by source |
+| `entries` | 5,565 (5,504 ≤ race 271 + fresh) | 2014–2026, 275 races | 0 | complete; 0 missing `pos`/`grid`/`quali`/`lineage` |
+| `laps` | 104,280 | **2023–2026 only** | 0 | 100% OpenF1; 358 null lap times; **`position` column absent** (see §6) |
+| `pits` | 13,397 → **10,136** | 2014–2026 | 0 after dedupe | 3,261 cross-source pairs collapsed |
+| `stints` | 5,422 | 2023–2026 | 0 | OpenF1 only |
 
-Raw layer: `data/raw/plan3/jolpica_laps` holds **63 race files** (~3 seasons of ~180), downloaded newest
-first, consistent with the chain being about a third through the 2014–2022 pass. `jolpica_pits` 275 files
-and `openf1` 376 files complete. No partial record was deleted or "repaired"; the audit is descriptive.
+Raw layer: 63/≈180 historical lap race files (newest-first), `jolpica_pits` 275 and `openf1` 376 complete.
+Ingestion was **stopped on owner instruction** to enable a quiet suite; the remaining ~120 races are
+resumable with `python scripts/ingest_plan3.py --laps` then `--tables`. Nothing partial was deleted.
 
-**Remaining work:** finish `scripts/ingest_plan3.py --laps` (resumable; ≈120 races left at 7.5 s/request
-under the 480/h guard), then `scripts/ingest_plan3.py --tables` to rebuild. Exact command in §9.
+## 4. Pit-stop deduplication
 
-## 4. Pit-stop deduplication (specification)
+`src/pitlane/data/pits.py` + `tests/test_pits_dedupe.py` (11 passing). Key `(season, round, driverId, lap)`
+— **`stop` is excluded because OpenF1 leaves it null**; the first version keyed on it and collapsed
+nothing on the real table (3,279 rows flagged unkeyable). Precedence OpenF1 ≥ 2023 / Jolpica before;
+cross-source conflicts keep the preferred row and log both durations; same-source duplicates on a lap
+collapse (a car cannot pit twice on a lap); `duration_s` filled from `lane_duration_s` **only when null**,
+recorded in `duration_source` — a rename of the same measurement, not an imputation; unkeyable rows kept.
+Idempotent, stable order. Result: 13,397 → 10,136 rows, 3,261 conflicts collapsed, 0 duplicate keys,
+durations null 3,286 → 16.
 
-Module `src/pitlane/data/pits.py`, tests `tests/test_pits_dedupe.py` (**11 passing**).
+## 5. E5 — decision: **DROP** (owner, 2026-12-12)
 
-- **Key:** `(season, round, driverId, lap)`. `stop` is excluded **because OpenF1 leaves it null** — the
-  first version of this module keyed on `stop`, and applying it to the real table collapsed **nothing**
-  and flagged 3,279 rows as unkeyable. The real data found that defect; it is recorded here rather than
-  quietly patched.
-- **Precedence:** OpenF1 from 2023 (it has `lane_duration_s`, `time_of_day`), Jolpica before 2023;
-  fallback to the other source when the preferred one has no row.
-- **Exact duplicates** collapse. **Cross-source conflicts** keep the preferred row and log both durations.
-  **Same-source duplicates on one lap** collapse to the first and are logged — a car cannot pit twice on a
-  lap.
-- **`duration_s` is filled from `lane_duration_s` only when null**, recorded per row in `duration_source`.
-  That is a rename of the same measurement (Jolpica total pit-lane time vs OpenF1 lane time), not an
-  estimate; nothing else is imputed.
-- **Unkeyable rows** (missing `lap`) are kept and flagged. **Idempotent**; output order is stable.
+Original spec was one line in plan-4 §3. Dropped for four traceable reasons: (1) it duplicates plan-3's
+M19, which lost to running order at every horizon pair (H5 exact: running order 0.2442 vs `latent_s2`
+0.2134 vs `gbm_s2` 0.2204); (2) the 25% figure describes **running order**, not a model, so it is not a
+hypothesis the champion could pass; (3) fixing `lam_x` changes an evaluation detail of a finished
+experiment, not the question, so it cannot yield a new finding under plan-3 §5; (4) its lap prerequisite
+was never ingested. The alternative (re-analysis of stored M19 runs with `lam_x` frozen) is preserved in
+the record but not scheduled. Recorded in `docs/plans/plan-4.md` §3 and §8.
 
-**Result on the real table:** 13,397 → 10,136 rows; 3,261 conflicts collapsed; 0 duplicate keys remain;
-`duration_s` nulls 3,286 → 16. Limitations: the two sources measure pit-lane time differently (Jolpica
-`duration_s` is documented as total pit-lane time, not stationary time), OpenF1 rows carry no `stop`
-number, and 16 stops still have no duration at all.
+## 6. Test-suite triage (quiet dataset)
 
-## 5. E5 — adjudication required
+**Environment:** ingestion stopped, PID 7020 gone, no writer on `data/`; dataset re-hashed immediately
+before the run (HEAD `4e6a154`, manifest §7).
 
-**Original specification:** one row, `docs/plans/plan-4.md` §3 — "In-race descriptive read at H5 with
-`lam_x` fixed in advance | reported separately | 25% target". No hypothesis statement, no comparator, no
-interval rule, no dataset list, no runner. The nearest written protocol is plan-3's **M19** in-race
-forecast (H4/H5/H6), which is a different, completed experiment.
+**Result, verbatim:** `161 failed, 1177 passed, 224 skipped, 5 xfailed, 153 warnings, 66 errors in
+2141.40s (0:35:41)`. The failed and error counts are **identical** to the earlier contended run, so none
+of them is an ingestion-transient artefact.
 
-**Recommendation: DROP (option B).** Reasons, all traceable to stored results:
+| Group | F | E | Root cause | Pre-Plan-4? | Blocks? |
+|---|---|---|---|---|---|
+| M19 | 65 | 0 | `laps.parquet` lacks `position`; dev 2021–22 laps also absent | yes (data build) | in-race work only |
+| `m20` / `m20_phase2` / `a3` | 5 | 60 | fixture errors on the same lap-table schema + missing seasons | yes | M20/A3 re-runs only |
+| `score_rev1` | 17 | 6 | **freeze row-hash mismatch** (`DataIntegrityError`) | yes (data rebuild) | **yes — holdout** |
+| M14 | 14 | 0 | freeze hash + bitwise reproduction against rebuilt data; 4 are CRLF byte-prefix | mixed | M14 re-runs only |
+| `final_rev1` | 11 | 0 | frozen-constant and reproduction statements vs rebuilt data | yes | plan-3 reproduction |
+| M09 | 10 | 0 | recomputed feature table no longer reproduces stored runs | yes | M09 re-runs only |
+| M16 | 8 | 0 | frozen hash + S3 reference numbers | yes | M16 re-runs only |
+| `final` | 6 | 0 | reproduction against rebuilt data | yes | plan-3 reproduction |
+| `leakage_plan2` | 3 | 0 | truncation test on rebuilt features — **not yet explained** | yes | needs investigation |
+| `ingest3` / `score` / `r10` / `m10_rev3` / `rolling` | 3 each | — | schema and hash drift; `rolling` includes the old `PLAN3.md` path | yes | module-specific |
+| `m11` / `audit` | 2 each | — | pinned card values (1312 vs 1311 rows) | yes | card accuracy |
+| `m10_model` / `m18` / `a3` | 1 each | — | hash/value pins | yes | module-specific |
 
-1. It duplicates M19, which already reported exact rates at H5: running order 0.2442 vs `latent_s2`
-   0.2134 vs `gbm_s2` 0.2204 on dev — the model loses to running order at every horizon pair, and two
-   intervals exclude 0 in the wrong direction.
-2. The "25% target" was measured on **running order**, not on a model; it is a description of the
-   information available in the race, not a hypothesis the champion could pass.
-3. The only thing E5 would add — fixing `lam_x` instead of tuning it — changes an evaluation detail of a
-   completed experiment, not the question. Re-running it cannot produce a new finding under plan-3 §5.
-4. Its data prerequisite (race laps for dev 2021–22) is not ingested, so it cannot run now in any case.
+**The dominant root cause is one thing, and it is serious.** `holdout.assert_unchanged` refuses to score:
 
-**Alternative preserved (option A):** if the owner wants it, the recoverable protocol is "M19 stage-1
-scores with `lam_x` frozen at the plan-2 value, H5 only, paired vs running order, dev + third look
-descriptive" — but that is a re-analysis of stored M19 runs, not a new experiment, and should be labelled
-as such.
+```
+data/interim/plan3/laps.parquet: columns missing ['position']
+data/processed/entries.parquet:     rows changed or missing in groups [...] (272 of 272 groups; rows now 5504, at freeze 5503)
+data/processed/entries2.parquet:    rows changed or missing in groups [...] (272 of 272 groups; rows now 5504, at freeze 5503)
+```
 
-**This task does not decide it.** Sign-off requested; until then E5 stays "not run / not dropped".
+Two distinct problems:
+1. **Schema drift in `laps.parquet`** — the rebuilt table dropped a `position` column the freeze expects.
+2. **Row-hash drift in `entries`/`entries2`** — *every* one of the 272 frozen race groups now differs, not
+   merely the appended 2026 races. The freeze pre-registration states "Rows for race_id ≤ 271 must not
+   change". They did.
 
-## 6. Test-suite triage — BLOCKED
+What this does **not** mean: it is not evidence that the champion's dev numbers changed (E4/A7 re-derived
+them from stored predictions at 0.0), and it is not a Plan-4 regression (item-level delta vs the pre-E4
+baseline is 0). What it does mean: **the frozen holdout can no longer be scored against a fresh data build
+until the divergence is explained or a new freeze records it.** That is the single largest blocker, ahead
+of T4 wiring.
 
-The acceptance procedure requires a quiescent dataset. The ingestion chain **has not stopped** (task
-`s1uyc8i0`, PID 7020, running since 11:50Z; `data/raw/plan3/jolpica_laps` still growing). Therefore the
-suite was **not** run for acceptance, and the 161F/66E figure remains unclassified.
+`leakage_plan2` failing on rebuilt features is the one group that could indicate a real defect rather than
+drift. It is flagged **unknown / requires investigation** and is not dismissed.
 
-What is recorded so the run can be made reproducible the moment ingestion ends:
+## 7. Dataset checksums (quiet-state manifest)
 
-- **Dataset manifest:** `results/plan4/dataset_manifest.json` — HEAD `a56c808` (branch `plan4/e4e5`),
-  `git status --porcelain`, Python/Pandas/NumPy versions, and sha256 per data file (§7).
-- **Procedure:** confirm `shell_tasks` empty → re-run `scripts/plan4_closure_audit.py` to re-hash →
-  `python -m pytest -q` once, log to `results/plan4/` → classify each failure as pre-existing defect /
-  data-dependent / ingestion-transient / environment / regression / unknown → group by module (M19,
-  score_rev1, M14, final_rev1, M09, M16 first) → state blocking status per group.
-- **Evidence, not acceptance:** the tester's earlier run under contention reported 161 failed / 1,166
-  passed / 224 skipped / 66 errors, with an item-level delta of **0 new failures and 0 new errors**
-  against a pre-E4 baseline. That establishes no Plan-4 regression; it does **not** establish that the
-  failures are permanent, because ingestion was active.
+HEAD `4e6a154`, branch `plan4/e4e5`; full hashes and environment in `dataset_manifest.json`.
 
-**Trade-off, for the owner:** stopping the chain now would unblock the suite triage immediately but forfeit
-the remaining ~120 race downloads (resumable); letting it finish leaves condition 5 blocked for roughly
-three more hours. The audit does not stop a running data job on its own authority.
-
-## 7. Dataset checksums (at manifest time)
-
-| File | sha256 (first 12) |
+| File | sha256 (12) |
 |---|---|
-| `data/processed/entries.parquet` | `7cc1828f2939` |
-| `data/processed/entries_feat.parquet` | `e4b708075b92` |
-| `data/processed/entries2.parquet` | `e14515e87bc5` |
-| `data/interim/plan3/laps.parquet` | `22b71f457313` |
-| `data/interim/plan3/pits.parquet` | `994a6938b203` |
-| `data/interim/plan3/stints.parquet` | `e94ca8ae1bf6` |
-
-Full hashes, git state and environment: `results/plan4/dataset_manifest.json`. These hashes describe the
-data **as audited**, not as it will be after the lap ingest finishes; re-run the script to refresh.
+| `entries.parquet` | `7cc1828f2939` |
+| `entries_feat.parquet` | `e4b708075b92` |
+| `entries2.parquet` | `e14515e87bc5` |
+| `laps.parquet` | `22b71f457313` |
+| `pits.parquet` | `994a6938b203` |
+| `stints.parquet` | `e94ca8ae1bf6` |
 
 ## 8. Git and artifact integrity
 
-- Branch `plan4/e4e5`; no commits by any sub-agent; no historical artifact deleted.
-- New in this task: `T4_PREREG.md` + `.sha256`, `src/pitlane/data/pits.py`, `tests/test_pits_dedupe.py`,
-  `scripts/plan4_closure_audit.py`, `results/plan4/{dataset_manifest.json, ingestion_audit.json,
-  pits_dedupe_audit.csv}`, and this update.
-- Champion, frozen config, `HOLDOUT_PREREG.md` and `FREEZE.md` are **unmodified** — deliberately, because
-  editing either would break `score.py`'s freeze verification. T4 is an amendment file for that reason.
-- Holdout: `results/plan3/holdout_status.json` still `n = 0`; races 272–274 remain unscored and unread.
+Branch `plan4/e4e5`; no sub-agent commits; no historical artifact deleted; `PLAN3.md` path issue fixed
+earlier remains fixed. New in this task: T4 prereg + hash, `pitlane/data/pits.py`, pit tests, the closure
+audit script, manifest/ingestion/pits audits, `pytest_triage.log`, and the doc updates. Champion, frozen
+config, `HOLDOUT_PREREG.md` and `FREEZE.md` unmodified — intentionally, since editing them would break
+`score.py`'s verification. Holdout: `n = 0`, races 272–274 unscored and unread.
 
-## 9. Remaining blockers
+## 9. Remaining blockers, ordered
 
-1. **Suite triage** — needs the ingestion chain to exit, then the §6 procedure. Highest priority for
+1. **Freeze/data divergence** — `entries`/`entries2` row hashes differ in all 272 frozen groups and
+   `laps` lost `position`. Either restore a build equal to the freeze snapshot, or explain the difference
+   row-by-row and record a new freeze amendment **before** any holdout scoring. Blocks T4 and any claim of
    reproducibility.
-2. **Historical laps 2014–2022** — `python scripts/ingest_plan3.py --laps` (resumable) then `--tables`.
-3. **T4 wiring** — add T4 to `score.py`/`holdout.py` test list before the first fresh race.
-4. **E5 decision** — owner sign-off on DROP (recommended) or the re-analysis path.
-5. **2027 prerequisites** — `expected_teams[2027]`, 2027 seasons in `ingest3.yaml` and the loader, entry
-   list.
+2. **Suite triage follow-ups** — `leakage_plan2` (3) needs root-cause work; the hash-drift families will
+   pass once (1) is resolved.
+3. **Historical laps 2014–2022** — resumable ingest (~120 races), then `--tables`; also restores
+   `position` so M19/M20/A3 fixtures run.
+4. **T4 wiring** — add T4 to `score.py`/`holdout.py`.
+5. **2027 prerequisites** — `expected_teams[2027]`, 2027 in `ingest3.yaml` + loader, entry list.
 
-## 10. Final closure recommendation
+## 10. Final recommendation
 
-**Cannot certify reproducibility-ready.** Of the eight acceptance conditions: T4 preregistered ✅ (execution
-wiring outstanding), pit dedupe documented and tested ✅, E5 decision ✖ (owner), historical ingestion ✖
-(blocked), complete suite against a stable dataset ✖ (blocked), all failures classified ✖ (consequence),
-no unexplained regression ✅ (item-level delta 0, but on a contended run), holdout untouched ✅.
+**Do not open the next research phase yet.** Plan 4's *findings* are intact and unchanged — six mechanisms
+tested and all null against the champion or grid, D0/A7 describing where the error lives, one deferred
+hypothesis with a written protocol. But the acceptance gate is not met: two conditions were blocked by the
+data state (one now resolved only by stopping the ingest), and the triage that was meant to certify
+reproducibility instead found that **the frozen dataset no longer rebuilds to itself**.
 
-Plan 4's **findings** are unaffected by any of this and stand as recorded: six mechanisms tested, all null
-against the champion or grid; D0 and A7 describe where the error sits; one deferred hypothesis
-(finisher-only constructor level correction) with a written protocol. What is missing is not evidence —
-it is reproducibility plumbing: a quiet dataset, a triaged suite, and two owner decisions.
+That is the honest headline of this task: the test suite's redness is not noise and not a Plan-4
+regression — it is the freeze check doing its job. Resolve the freeze/data divergence first; everything
+else (T4 execution, holdout scoring, the deferred likelihood correction) is downstream of it.

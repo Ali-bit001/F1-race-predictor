@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-12T14:26:09.928299+00:00",
+  "generated": "2026-12-12T14:36:33.462240+00:00",
   "git": {
-    "head": "a56c8086071f51df629c1247ed02cea8147b419b",
+    "head": "4e6a154691f7fdb383e42945215f47986f713b63",
     "branch": "plan4/e4e5",
-    "status_porcelain": "?? methodologies/P3_final/T4_PREREG.md\n?? methodologies/P3_final/T4_PREREG.sha256\n?? results/plan4/dataset_manifest.json\n?? results/plan4/ingestion_audit.json\n?? results/plan4/pits_dedupe_audit.csv\n?? scripts/plan4_closure_audit.py\n?? src/pitlane/data/pits.py\n?? tests/test_pits_dedupe.py"
+    "status_porcelain": ""
   },
   "env": {
     "python": "3.13.5",

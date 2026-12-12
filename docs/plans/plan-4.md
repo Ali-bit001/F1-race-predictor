@@ -7,8 +7,8 @@ the run protocol in `.claude/skills/pitlane-run/SKILL.md`.
 
 **Status: CLOSED WITH CONDITIONS (see `results/plan4/PLAN4_FINAL_AUDIT.md`).** E0, E1, E3 (dev,
 post-hoc) and E4, E4b, A7 (dev, diagnostic) are done; E2 is a recorded decision; E6 is partially verified;
-**E5 was not run — its only specification is the one-line row in §3, which is under-specified.** Outstanding:
-pre-register `T4` before the first fresh race; finish the 2014–2022 lap ingest; write the pits dedupe rule.
+**E5 is dropped by owner decision** (duplicated plan-3's M19; see §3). Outstanding: historical lap ingest
+(stopped at 63/~180 files), full-suite triage against the quiet dataset, and wiring T4 into `score.py`.
 
 ---
 
@@ -60,7 +60,7 @@ grid-slot mass, make the pre-race exact-position rate beat starting-grid order o
 | **E2** | Role split documented: `final` for rho, `reverse_only` for exact; pace column dropped from the exact-hit model if T3 confirms | doc + decision, no refit | n/a (decision) |
 | **E3** | Matrix recalibration toward realised grid-slot mass, then decode D0/D1/D2 | gain with CI; RPS reported unchanged/no degradation | grid parity ≈ +1.4 pts; failure: cannot exceed 16.54% |
 | **E4** | Retirement channel: new features from ingested laps/stops; measure exact through the matrix | AUC movement and exact effect | small; failure: no AUC movement |
-| **E5** | In-race descriptive read at H5 with `lam_x` fixed in advance | reported separately | 25% target |
+| **E5** | In-race descriptive read at H5 with `lam_x` fixed in advance | reported separately | 25% target — **DROPPED (owner decision, 2026-12-12; see `results/plan4/PLAN4_FINAL_AUDIT.md` §5). It duplicated plan-3's M19, which already lost to running order at every horizon pair; the 25% figure describes running order, not a model; and with monthly data 2021–22 un-ingested it could not run.** |
 | **E6** | 2027 prerequisites: entry list, `expected_teams[2027]`, OpenF1 refresh, unused speed-trap/sector fields | checklist closed before 2027 R1 | n/a (operational) |
 
 ### Offline vs online
@@ -199,6 +199,7 @@ than E4, but no stored experiment had isolated it, so it stayed a second rung.
 | E4b | dispersion / band / lineage calibration | **FAIL** (champion retained). A = 0.0 by proof; B negative everywhere; C best +0.60 pts [−1.50, +2.81] with worse MAE/ρ; finishers-only fit 0.1435 < 0.1512, so the signal was retirement contamination | `methodologies/E4b_dispersion`, `results/plan4/E4B_REPORT.md` |
 | E4 | retirement hazard + classification-aware ordering | **FAIL**. Label audit found 2.52% of entries classified-but-retired. Restricted hazard refit AUC 0.506/0.519 vs M07 0.551/0.558. Decoders: C1 exact −0.08 pts and retiree MAE −0.034; C2 L2 exact −0.46; C0's grid never reordered (needs λ > 6.7). No favourable interval anywhere | `methodologies/E4_retirement`, `results/plan4/E4_REPORT.md` |
 | E6 | 2027 prerequisites | verified with two corrections (Jolpica 2027 empty; 2027 missing from ingest config/loader; Q/P session speed fields not fetched) | §6 |
+| E5 | in-race read at H5 with `lam_x` fixed | **DROPPED** by owner decision: duplicate of M19 (which lost to running order at all six horizon pairs), the 25% figure describes running order rather than a model, and the prerequisite laps were not ingested | §3, audit §5 |
 
 **Closed families (do not re-run):** monotone score transforms of any kind (proved zero), band offsets
 (negative), lineage offsets fitted on all rows (contamination), grid blending (twice null), metric-matched
