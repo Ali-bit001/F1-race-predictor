@@ -1,0 +1,45 @@
+{
+  "generated": "2026-12-12T14:26:09.928299+00:00",
+  "git": {
+    "head": "a56c8086071f51df629c1247ed02cea8147b419b",
+    "branch": "plan4/e4e5",
+    "status_porcelain": "?? methodologies/P3_final/T4_PREREG.md\n?? methodologies/P3_final/T4_PREREG.sha256\n?? results/plan4/dataset_manifest.json\n?? results/plan4/ingestion_audit.json\n?? results/plan4/pits_dedupe_audit.csv\n?? scripts/plan4_closure_audit.py\n?? src/pitlane/data/pits.py\n?? tests/test_pits_dedupe.py"
+  },
+  "env": {
+    "python": "3.13.5",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  },
+  "files": {
+    "data/processed/entries.parquet": {
+      "exists": true,
+      "bytes": 115061,
+      "sha256": "7cc1828f293937d12264dabbee7446b10c7f14c019b1cfb3348f82ef1e445076"
+    },
+    "data/processed/entries_feat.parquet": {
+      "exists": true,
+      "bytes": 875456,
+      "sha256": "e4b708075b9294ffcdcaa263299498140aecf7834527ceaf5b11335a27862d4b"
+    },
+    "data/processed/entries2.parquet": {
+      "exists": true,
+      "bytes": 1274143,
+      "sha256": "e14515e87bc5601a441c4158606161d313722913e482fbecfe8c973ec3231dfd"
+    },
+    "data/interim/plan3/laps.parquet": {
+      "exists": true,
+      "bytes": 2795595,
+      "sha256": "22b71f457313a7422e7ae1ccba37078eae378b23d2b41399bb46c88966eb8d63"
+    },
+    "data/interim/plan3/pits.parquet": {
+      "exists": true,
+      "bytes": 198681,
+      "sha256": "994a6938b203da353121c124684b1b6cbbd9d5116528bc4a13a3a514c287fb14"
+    },
+    "data/interim/plan3/stints.parquet": {
+      "exists": true,
+      "bytes": 23188,
+      "sha256": "e94ca8ae1bf6d5502af128bdea3d147c69892bf676eff7a17c26967ae9135c0f"
+    }
+  }
+}
