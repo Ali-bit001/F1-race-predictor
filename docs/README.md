@@ -4,7 +4,7 @@ Everything that explains the project, as opposed to producing its numbers.
 
 | Path | What it is |
 |---|---|
-| [`plans/`](plans/README.md) | The three research plans, in order. Start at `plans/plan-1.md`. |
+| [`plans/`](plans/README.md) | The four research plans, in order. Start at `plans/plan-1.md`. |
 | [`architecture/overview.md`](architecture/overview.md) | What each directory is for, how data flows through the code, which paths the code pins. |
 | [`architecture/conventions.md`](architecture/conventions.md) | Identifiers, run naming, append-only files, split definitions. |
 | [`proposal/`](proposal/) | The original proposal deck the plans came from. |

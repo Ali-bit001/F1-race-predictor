@@ -91,3 +91,24 @@ A dev number is tuning-set performance, not evidence: components are selected an
 66 races. State it as such. A claim needs either the fresh holdout or an interval from a pre-registered
 test. Intervals that are reported but were found after seeing the data are labelled post hoc and carry
 no decision weight.
+
+## Data freezes
+
+A freeze is a **row-hash spec**, not a copy of the data: `methodologies/P3_final/freeze_rowhash.json`
+stores, per file, the sorted columns, the group column, a hash per group, the row count and a file digest.
+`holdout.assert_unchanged` refuses to score if any of those move, which is why the holdout cannot be
+scored against a dataset rebuilt after the freeze.
+
+Two traps, both hit in practice:
+
+- **`pd.util.hash_pandas_object` includes dtype resolution.** A rebuild under pandas 3 writes
+  `datetime64[us]` where the freeze build wrote `[ns]`, and every row hash changes without a single value
+  changing. The digest itself is otherwise stable across pandas 2.3.3 and 3.1.2 (verified against
+  `pits.parquet`, which matches exactly).
+- **Group hashes are order-sensitive within a group** by construction, so a re-sort is indistinguishable
+  from a value change at hash level. Compare counts and, where possible, a derived artefact that embeds
+  the values (predictions, method-card tables).
+
+When a build genuinely diverges, the outcome is a **new, versioned freeze** — never an in-place edit of
+the existing one. The audit trail is `results/plan4/FREEZE_RECONCILIATION_REPORT.md`; the tooling is
+`scripts/freeze_reconcile.py`, with invariants pinned by `tests/test_freeze_invariants.py`.

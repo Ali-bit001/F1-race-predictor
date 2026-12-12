@@ -6,9 +6,10 @@ paired per-race statistics, dev-only tuning, append-only results, the working ru
 the run protocol in `.claude/skills/pitlane-run/SKILL.md`.
 
 **Status: CLOSED WITH CONDITIONS (see `results/plan4/PLAN4_FINAL_AUDIT.md`).** E0, E1, E3 (dev,
-post-hoc) and E4, E4b, A7 (dev, diagnostic) are done; E2 is a recorded decision; E6 is partially verified;
-**E5 is dropped by owner decision** (duplicated plan-3's M19; see §3). Outstanding: historical lap ingest
-(stopped at 63/~180 files), full-suite triage against the quiet dataset, and wiring T4 into `score.py`.
+post-hoc) and E4, E4b, A7, E7 (dev, diagnostic) are done; E2 is a recorded decision; E6 is partially
+verified; **E5 is dropped by owner decision** (duplicated plan-3's M19; see §3). Outstanding: the
+freeze/data divergence blocks holdout scoring (`results/plan4/FREEZE_RECONCILIATION_REPORT.md`,
+decision C); historical laps stopped at 63/~180 files; T4 needs wiring into `score.py`.
 
 ---
 
