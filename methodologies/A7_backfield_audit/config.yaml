@@ -1,0 +1,12 @@
+# A7 settings — diagnostic only; nothing is fitted or tuned.
+
+max_scored_race_id: 203      # dev only; the 2026 races now in entries are never read
+n_boot: 2000                 # cluster bootstrap over races for group statistics
+seed: 0
+
+sources:
+  champion: methodologies/P3_final/results/20261118-0705_p3_final_model_dev/predictions.parquet
+  entries: data/processed/entries.parquet
+  baselines:
+    grid: methodologies/M17_decoding/results/20261116-2028_m17_grid_free_dev/predictions.parquet
+    latent_111: methodologies/M03_latent_strength/results/20261115-1847_latent_111_dev/predictions.parquet
