@@ -181,6 +181,23 @@ classifier cannot deliver that. The realistic target stays what §3 of the resea
 0.550 → ≥ 0.60 on dev, +1–2 points exact, ρ +0.005. If the hazard improves but the order does not, that
 is a null for the order and must be reported as one.
 
-**New candidate raised by D0 (E4b, not yet scheduled):** a dispersion/calibration term against the
-systematic compression (front over-rated, back under-rated). It targets the 36.8% back-field share and
-is cheaper than E4, but no stored experiment has isolated it, so it stays a second rung.
+**New candidate raised by D0 (E4b, now run):** a dispersion/calibration term against the systematic
+compression (front over-rated, back under-rated). It targets the 36.8% back-field share and is cheaper
+than E4, but no stored experiment had isolated it, so it stayed a second rung.
+
+## 8. Experiment ledger, plan 4 (what was tried, what it did)
+
+| WP | Idea | Result | Where |
+|---|---|---|---|
+| E0 | five-band exact audit | measurement only; reproduces every stored rate at 0.0; dev 1–3 = grid 0.3586, latent 0.2576, reverse 0.4394; third look flips | `results/plan4/`, `methodologies/E0_band_audit` |
+| E1 | band-specialised selection (reverse front, latent tail) | **null**: +0.34 pts [−3.07, +3.26] vs grid; −0.24 vs reverse | `methodologies/E1_band_select` |
+| E2 | role split (final for rho, reverse for exact) | decision recorded; pace column costs −1.85 pts exact | §6 |
+| E3 | matrix recalibration to realised grid-slot mass | **parity at best**: +1.06 [−1.79, +3.83] vs grid on 2022–23; RPS −0.0028 [−0.0042, −0.0014] | `methodologies/E3_matrix_calib` |
+| D0 | error diagnosis | retirements 26.9% of error; ≥4-place errors 70.5% of MAE; winner flips (63.6% dev vs 45.6% third look); compression bias systematic | `results/plan4/error_*` |
+| E4b | dispersion / band / lineage calibration | **FAIL** (champion retained). A = 0.0 by proof; B negative everywhere; C best +0.60 pts [−1.50, +2.81] with worse MAE/ρ; finishers-only fit 0.1435 < 0.1512, so the signal was retirement contamination | `methodologies/E4b_dispersion`, `results/plan4/E4B_REPORT.md` |
+| E6 | 2027 prerequisites | verified with two corrections (Jolpica 2027 empty; 2027 missing from ingest config/loader; Q/P session speed fields not fetched) | §6 |
+
+**Closed families (do not re-run):** monotone score transforms of any kind (proved zero), band offsets
+(negative), lineaged offsets fitted on all rows (contamination), grid blending (twice null), metric-matched
+decoding on the unrecalibrated matrix (null), dead-band (proof). The open one is the retirement channel
+(E4), which changes *which* entries are ranked, and it must avoid the contamination E4b demonstrated.
