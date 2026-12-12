@@ -1,0 +1,50 @@
+split: dev
+n_boot: 10000
+seed: 0
+tie_break: driverId
+rungs:
+  A:
+    temperature:
+    - 0.5
+    - 1.0
+    - 2.0
+    - 4.0
+    power:
+    - 0.5
+    - 2.0
+    variance_scale:
+    - 1.5
+    - 2.0
+    rank_normal: true
+    isotonic: true
+  B:
+    lam:
+    - 1
+    - 5
+    - 20
+    - 50
+    bands:
+      b1_3:
+      - 1
+      - 3
+      b4_10:
+      - 4
+      - 10
+      b11p:
+      - 11
+      - 99
+  C:
+    lam:
+    - 1
+    - 5
+    - 20
+    - 50
+diag_lambda: 5
+sources:
+  champion: methodologies/P3_final/results/20261118-0705_p3_final_model_dev/predictions.parquet
+  latent_111: methodologies/M03_latent_strength/results/20261115-1847_latent_111_dev/predictions.parquet
+  grid: methodologies/M17_decoding/results/20261116-2028_m17_grid_free_dev/predictions.parquet
+  gbm_100_label: gbm_100
+  leaderboard: results/leaderboard.csv
+guardrail:
+  max_scored_race_id: 203
