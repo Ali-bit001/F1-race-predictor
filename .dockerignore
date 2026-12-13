@@ -1,0 +1,28 @@
+# Build context for serve/Dockerfile — the image needs code plus the committed serving snapshot, nothing else.
+# Keep this list short: a fat context is a slow Render build, and research outputs must never leak into the image.
+
+.git
+.github
+.venv
+venv
+__pycache__
+**/__pycache__
+*.py[cod]
+.pytest_cache
+.ipynb_checkpoints
+
+# Research outputs and regenerable data (serve/data/ is the exception and is NOT excluded here)
+data
+results
+notebooks
+experiments
+logs
+docs
+tests
+scripts
+art-source
+fastf1_cache
+
+# The study's own environment file is not the service's
+requirements.txt
+pyproject.toml

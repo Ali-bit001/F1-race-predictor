@@ -21,6 +21,7 @@ from config plus a git commit. See [`../plans/README.md`](../plans/README.md) fo
 | `experiments/LOG.md` | Append-only chronological journal; failures and dead ends stay. | yes (appends) |
 | `best_models/` | Byte-identical copies of the three chosen configs, for reference. Not read by code. | no |
 | `scripts/` | Whole-plan entry points: `run_all.py`, `run_plan2.py`, `ingest_plan3.py`, `finalize*.py`. | no |
+| `serve/` | The frozen model behind the F1 FanRouter's prediction contract (`GET /health`, `POST /predict`), plus `serve/data/` — a committed 4.4 MB serving snapshot (the one place data is committed, because a cloud builder cannot see git-ignored files and `laps.parquet` is not reproducible). Changes no number; read by nothing in the pipeline. | no |
 | `tests/` | `pytest`, including the mandatory temporal-leakage tests. | no |
 | `notebooks/` | Exploration only. Nothing in the pipeline may depend on it. Currently empty. | no |
 | `docs/` | Plans, architecture, proposal deck. Nothing here affects a number. | no |

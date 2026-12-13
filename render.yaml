@@ -1,0 +1,25 @@
+# Render blueprint for the PitLane prediction provider.
+#
+# The frozen plan-3 model served behind the FanRouter's published contract (docs/prediction-contract.md,
+# GET /api/model/schema). Create it from the Render dashboard: New → Blueprint → pick this repository.
+#
+# The image is built from the repository root so the Dockerfile can reach src/pitlane, methodologies/P3_final/ and the
+# committed serving snapshot in serve/data/. PORT is injected by Render; the service binds to it.
+services:
+  - type: web
+    name: pitlane-prediction-provider
+    runtime: docker
+    dockerfilePath: ./serve/Dockerfile
+    dockerContext: .
+    plan: free
+    region: oregon
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # Bearer token the FanRouter sends. Set the same value in the FanRouter API service's PREDICTION_API_TOKEN.
+      - key: PREDICTOR_API_TOKEN
+        sync: false
+      - key: HOST
+        value: 0.0.0.0
+      - key: PYTHONUNBUFFERED
+        value: "1"

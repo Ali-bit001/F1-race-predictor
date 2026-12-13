@@ -1,0 +1,14 @@
+# Prediction service only — not the research environment (`requirements.txt` at the repo root is the study's).
+#
+# Pinned to the versions the serving path was verified against on this machine (Python 3.13.5), because the frozen model
+# must reproduce the same matrix on a Render builder as it does locally. The import chain is
+# pitlane.config → plan2/{pipeline2,dnf,simulate} → plan3/{final,decode} → models/registry → features/{pace,weekend}:
+# no fastf1, no statsmodels, no shap, no matplotlib, and no plotting stack in the image.
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==26.0.1
+scipy==1.18.1
+scikit-learn==1.10.0
+lightgbm==4.7.0
+joblib==1.6.0
+PyYAML==6.0.4

@@ -1,0 +1,5 @@
+# The serving snapshot must be byte-identical in the repository, the Docker build context and the
+# working tree, because serve/data/MANIFEST.sha256 records the raw SHA-256 of these bytes.
+# Without this, core.autocrlf rewrites the CSVs on checkout and the manifest only matches on Windows.
+serve/data/** -text
+*.parquet binary

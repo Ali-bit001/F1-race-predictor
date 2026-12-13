@@ -50,6 +50,7 @@ scripts/            whole-plan entry points
 tests/              unit tests and the mandatory leakage tests
 notebooks/          exploration only; nothing in the pipeline may depend on it
 best_models/        reference copies of the three chosen configs
+serve/              the frozen model as an HTTP prediction provider for the F1 FanRouter + a 4.4 MB serving snapshot
 ```
 
 ## Setup
@@ -69,6 +70,21 @@ python scripts/ingest_plan3.py     # plan 3 ingestion: laps, pit stops, stints
 python methodologies/P3_final/score.py   # plan 3: third look (once) and the fresh holdout
 python -m pytest                   # unit + leakage tests
 ```
+
+## Serve the frozen model
+
+`serve/` answers the F1 FanRouter's prediction contract (`PredictionRequest` -> `PredictionResult`, schema v1.0) with the
+frozen plan-3 pre-race model. Python standard library only, no new dependencies, and nothing in `src/pitlane/` or the
+freeze files is touched: it calls `pitlane.plan3.final` and maps the simulator's output onto the contract fields.
+
+```
+python -m serve.api --port 8100                     # GET /health, POST /predict
+python -m pytest tests/test_serve_contract.py -q    # parity with predict_race, contract invariants, refusals
+```
+
+Contract mapping, deploy notes (Render) and the honesty rules - no invented probabilities, `target=qualifying` refused,
+the dev-accuracy caveat carried in `notes` - are in [`serve/README.md`](serve/README.md). It is a serving layer, not a
+methodology: no number in `results/` depends on it.
 
 Plan-1 outputs: `results/REPORT.md`, `results/figures/*.png`, `results/leaderboard.csv`.
 Plan-2 outputs: `results/plan2/REPORT.md`, `results/plan2/figures/*.png`, `results/plan2/leaderboard*.csv`.

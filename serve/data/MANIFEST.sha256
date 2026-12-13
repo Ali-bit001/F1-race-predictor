@@ -1,0 +1,14 @@
+# SHA-256 of the exact bytes shipped to the prediction service (raw, no line-ending normalisation).
+# Verify from serve/data/:  sha256sum -c MANIFEST.sha256
+# These copies are byte-identical to the research repo's working tree at snapshot time:
+#   data/processed/entries2.parquet, data/processed/latent_strengths.parquet,
+#   data/interim/plan3/laps.parquet, data/interim/plan3/pits.parquet, data/external/*.csv
+# See README.md for the relation to methodologies/P3_final/FREEZE.md.
+e14515e87bc5601a441c4158606161d313722913e482fbecfe8c973ec3231dfd  processed/entries2.parquet
+bb8b37f7ddbd146c19389ad43d41e0c0d59ec775ed8652ba21ccf7e69203cdfc  processed/latent_strengths.parquet
+22b71f457313a7422e7ae1ccba37078eae378b23d2b41399bb46c88966eb8d63  interim/plan3/laps.parquet
+994a6938b203da353121c124684b1b6cbbd9d5116528bc4a13a3a514c287fb14  interim/plan3/pits.parquet
+8fcda47d8bcfe7e6844b2a36ffc5a212298ac87e0acf3917aa03897599916d51  external/circuits.csv
+972c3a6aa0f9ebc6dc7d0569c798f61a29c67256215218b422ae094740f34fc8  external/lineage.csv
+180c0830a3452fa409680de15f090b86b0713f62482269e98d24e4b6604e51d2  external/power_units.csv
+1b0e3b72b342517717a2f07ca4eb70956eee0be96281a8461ef683e76edee093  external/scheduled_laps.csv
